@@ -7,6 +7,12 @@ export const profile = {
   coreStack: ['Next.js', 'Node.js', 'PostgreSQL', 'Python'],
   about:
     'I work with Next.js, Node.js, PostgreSQL and Python, integrating AI models into real applications and deploying them with Docker on VPS environments. I have also worked on Go services and on Android, iOS and React Native apps. I care about clean architecture, backend engineering and AI-driven products.',
+  // Counted from GitHub on 8 Dec 2026. Commits include merge commits (about 1,380 without).
+  stats: [
+    { value: '2,400+', label: 'Commits on GitHub' },
+    { value: '49', label: 'Repositories' },
+    { value: '6', label: 'Programming languages' },
+  ],
   experience: [
     {
       title: 'Full Stack Developer',
@@ -26,14 +32,109 @@ export const profile = {
     { group: 'AI and ML', items: ['OpenAI API', 'PyTorch', 'OpenCV', 'Image processing'] },
     { group: 'DevOps and tools', items: ['Docker', 'Git', 'Linux', 'CI/CD', 'VPS deployment', 'Postman', 'Playwright'] },
   ],
+  // Featured projects. Each one gets its own page at /projects/<slug>.
+  // `challenge` and `result` are optional: fill them in and they appear on the page.
   projects: [
     {
-      title: 'Gate Guard',
-      description:
-        'Employee management and gate security system with entry and exit control, attendance logging, reporting dashboards, payroll and secure REST APIs.',
-      tags: ['Next.js', 'Node.js', 'PostgreSQL'],
-      link: '',
+      slug: 'business-platform',
+      title: 'Business management platform',
+      type: 'Internal business software',
+      period: 'May – Nov 2026',
+      commits: '800+',
+      summary:
+        'A company-wide web platform for a real estate business, covering telecalling, marketing, bookings, post-sales, collections, attendance and reporting.',
+      overview:
+        'One web application that the sales, marketing, HR and finance teams of a real estate business use for their daily work. Leads come in, telecallers follow them up, site visits and bookings are recorded, and managers track it all through reports.',
+      built: [
+        'Telecaller dashboards and call reports, including a company-wide report that counts each customer only once.',
+        'Booking and post-sales flows with approval steps and access control.',
+        'Attendance rules, such as counting approved permission time in late-fine calculations.',
+        'Form validation for marketing bookings, including payment date checks.',
+        'Automated tests for report calculations.',
+      ],
+      how: [
+        'Next.js and TypeScript front end with a Convex backend.',
+        'Changes shipped through pull requests from a development branch to production.',
+      ],
+      challenge: '',
+      result: '',
+      stack: ['Next.js', 'TypeScript', 'Convex', 'Tailwind CSS'],
     },
+    {
+      slug: 'telecalling-backend',
+      title: 'Telecalling backend service',
+      type: 'Backend service',
+      period: 'Sep – Dec 2026',
+      commits: '190+',
+      summary:
+        'A Go service that handles call tracking, follow-ups and dashboards for a telecalling team, with background jobs on Temporal.',
+      overview:
+        'A separate backend service that took over the telecalling workload from the main platform. It receives call events from the dialer, keeps track of follow-ups and outcomes, and serves the dashboards that team leads use.',
+      built: [
+        'Report and dashboard APIs, including a customer journey view by call type.',
+        'Query performance work: bounded joins, a dedicated index and paginated results.',
+        'Export endpoints protected by role-based access checks.',
+        'Lead vendor management and team milestone counts for marketing.',
+        'Tests that pin down report results.',
+      ],
+      how: [
+        'Each dialer event is handled in a single PostgreSQL transaction.',
+        'Delayed and retryable work, such as retry follow-ups and daily roll-ups, runs on self-hosted Temporal.',
+        'Packaged and deployed with Docker.',
+      ],
+      challenge: '',
+      result: '',
+      stack: ['Go', 'PostgreSQL', 'Temporal', 'Docker'],
+    },
+    {
+      slug: 'autoenhance',
+      title: 'AutoEnhance',
+      type: 'AI web application',
+      period: 'Feb – Mar 2026',
+      commits: '50+',
+      summary:
+        'AI photo enhancement for low-light and real estate images, with HDR merging, window pulling and sky replacement.',
+      overview:
+        'Property photos are often dark, with blown-out windows and dull skies. AutoEnhance lets a user upload photos and get corrected images back automatically.',
+      built: [
+        'Upload and results screens with drag and drop, progress tracking and a before/after comparison slider.',
+        'HDR merging from multiple exposures, plus single-image enhancement for dark photos.',
+        'Window pulling, image relighting and sky replacement with selectable sky types.',
+        'White balance, brightness, contrast and noise reduction steps.',
+        'An automatic pipeline that chains the steps, served through a FastAPI backend.',
+      ],
+      how: [
+        'Next.js front end using Zustand and TanStack Query.',
+        'Python backend organised in a clean-architecture layout.',
+        'OpenCV and PyTorch models, packaged with Docker.',
+      ],
+      challenge: '',
+      result: '',
+      stack: ['Next.js', 'TypeScript', 'Python', 'FastAPI', 'PyTorch', 'OpenCV', 'Docker'],
+    },
+    {
+      slug: 'gate-guard',
+      title: 'Gate Guard',
+      type: 'Web application',
+      period: '',
+      commits: '',
+      summary:
+        'Employee management and gate security system with entry and exit control, attendance logging, reporting dashboards and payroll.',
+      overview:
+        'A system for a workplace to control who enters and leaves, and to use those records for attendance and payroll.',
+      built: [
+        'Monitoring and control of employee entry and exit.',
+        'Attendance tracking with real-time logging.',
+        'Reporting dashboards and a payroll management module.',
+        'REST APIs with secure authentication between the front end and backend.',
+      ],
+      how: [],
+      challenge: '',
+      result: '',
+      stack: ['Next.js', 'Node.js', 'PostgreSQL'],
+    },
+  ],
+  otherWork: [
     {
       title: 'Asset Management',
       description:
@@ -42,31 +143,10 @@ export const profile = {
       link: '',
     },
     {
-      title: 'Business management platform',
-      description:
-        'Worked on a company-wide web platform for a real estate business, covering telecalling, marketing, bookings, post-sales, collections, attendance and reporting.',
-      tags: ['Next.js', 'TypeScript', 'Convex'],
-      link: '',
-    },
-    {
-      title: 'Telecalling backend service',
-      description:
-        'Worked on a Go service for call tracking, follow-ups and dashboards, with background jobs run on Temporal.',
-      tags: ['Go', 'PostgreSQL', 'Temporal'],
-      link: '',
-    },
-    {
       title: 'Staff mobile apps',
       description:
         'Worked on Android and iOS apps for field and office staff: attendance, chat, site visits and bookings.',
       tags: ['Kotlin', 'Swift', 'SwiftUI'],
-      link: '',
-    },
-    {
-      title: 'AutoEnhance',
-      description:
-        'AI photo enhancement for low-light and real estate images: brightness and contrast improvement, noise reduction, HDR merging, window pulling and sky replacement.',
-      tags: ['Next.js', 'Node.js', 'Python', 'FastAPI', 'PyTorch', 'OpenCV'],
       link: '',
     },
     {
