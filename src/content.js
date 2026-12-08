@@ -3,6 +3,8 @@ export const profile = {
   name: 'Mohamed Safeer',
   role: 'Full Stack Developer | AI Integration Engineer',
   intro: 'I build and deploy web applications, backend services and AI-powered systems.',
+  // Shown in the code window at the top of the page.
+  coreStack: ['Next.js', 'Node.js', 'PostgreSQL', 'Python'],
   about:
     'I work with Next.js, Node.js, PostgreSQL and Python, integrating AI models into real applications and deploying them with Docker on VPS environments. I have also worked on Go services and on Android, iOS and React Native apps. I care about clean architecture, backend engineering and AI-driven products.',
   experience: [
