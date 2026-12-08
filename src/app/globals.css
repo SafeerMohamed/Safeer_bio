@@ -47,10 +47,16 @@ p { color: var(--muted); }
   font-weight: 600;
 }
 
-.skills { display: flex; flex-wrap: wrap; gap: 0.6rem; list-style: none; margin-top: 1.25rem; }
+.skill-group { margin-top: 1.5rem; }
+.skills { display: flex; flex-wrap: wrap; gap: 0.6rem; list-style: none; margin-top: 0.6rem; }
 .skills li { background: var(--card); padding: 0.3rem 0.8rem; border-radius: 999px; }
 
 .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .card { background: var(--card); padding: 1.25rem; border-radius: 12px; }
+.card .skills { margin-block: 0.9rem; font-size: 0.8rem; }
+.card .skills li { background: var(--bg); }
+
+.points { margin-top: 0.6rem; padding-left: 1.2rem; color: var(--muted); }
+.subheading { margin-top: 1.5rem; }
 
 footer { padding-block: 2rem; color: var(--muted); font-size: 0.9rem; }
