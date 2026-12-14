@@ -6,6 +6,7 @@ import {
   ArrowUpRightIcon,
   Backdrop,
   GitHubIcon,
+  LinkedInIcon,
   MailIcon,
   SiteFooter,
   SiteNav,
@@ -14,6 +15,10 @@ import {
 
 const roles = profile.role.split(' | ')
 const allSkills = profile.skills.flatMap(({ items }) => items)
+const projectGroups = [
+  { id: 'work', label: 'Work projects' },
+  { id: 'more', label: 'More projects' },
+]
 
 const Key = ({ children }) => <span className="tk-key">{children}</span>
 const Prop = ({ children }) => <span className="tk-prop">{children}</span>
@@ -131,21 +136,26 @@ export default function Home() {
         </Section>
 
         <Section id="projects" index="03" title="Projects">
-          <div className="project-grid">
-            {profile.projects.map((project, index) => (
-              <article className="card project" key={project.slug} data-reveal style={{ '--i': index % 2 }}>
-                <span className="project-no">{pad(index + 1)} · {project.type}</span>
-                <h3>
-                  <Link className="stretched" href={`/projects/${project.slug}`}>{project.title}</Link>
-                </h3>
-                <p>{project.summary}</p>
-                <ul className="chips">
-                  {project.stack.map((tag) => <li key={tag}>{tag}</li>)}
-                </ul>
-                <span className="project-link">Read case study <ArrowIcon /></span>
-              </article>
-            ))}
-          </div>
+          {projectGroups.map(({ id, label }) => (
+            <div key={id}>
+              <h3 className="sub-head" data-reveal>{label}</h3>
+              <div className="project-grid">
+                {profile.projects.map((project, index) => project.group === id && (
+                  <article className="card project" key={project.slug} data-reveal style={{ '--i': index % 2 }}>
+                    <span className="project-no">{pad(index + 1)} · {project.type}</span>
+                    <h4>
+                      <Link className="stretched" href={`/projects/${project.slug}`}>{project.title}</Link>
+                    </h4>
+                    <p>{project.summary}</p>
+                    <ul className="chips">
+                      {project.stack.map((tag) => <li key={tag}>{tag}</li>)}
+                    </ul>
+                    <span className="project-link">Read case study <ArrowIcon /></span>
+                  </article>
+                ))}
+              </div>
+            </div>
+          ))}
 
           <h3 className="sub-head" data-reveal>Other work</h3>
           <div className="other-grid">
@@ -200,6 +210,9 @@ export default function Home() {
               <a className="button" href={`mailto:${profile.email}`}><MailIcon /> {profile.email}</a>
               <a className="button ghost" href={profile.github} target="_blank" rel="noreferrer">
                 <GitHubIcon /> GitHub
+              </a>
+              <a className="button ghost" href={profile.linkedin} target="_blank" rel="noreferrer">
+                <LinkedInIcon /> LinkedIn
               </a>
             </div>
           </div>

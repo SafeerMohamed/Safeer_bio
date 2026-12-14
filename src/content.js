@@ -33,12 +33,14 @@ export const profile = {
     { group: 'DevOps and tools', items: ['Docker', 'Git', 'Linux', 'CI/CD', 'VPS deployment', 'Postman', 'Playwright'] },
   ],
   // Featured projects. Each one gets its own page at /projects/<slug>.
+  // `group` is 'work' or 'more' and decides which heading it appears under.
   // `challenge` and `result` are optional: fill them in and they appear on the page.
   projects: [
     {
-      slug: 'business-platform',
-      title: 'Business management platform',
-      type: 'Internal business software',
+      slug: 'mms-web',
+      group: 'work',
+      title: 'MMS Web',
+      type: 'Business management platform',
       period: 'May – Nov 2026',
       commits: '800+',
       summary:
@@ -62,6 +64,7 @@ export const profile = {
     },
     {
       slug: 'telecalling-backend',
+      group: 'work',
       title: 'Telecalling backend service',
       type: 'Backend service',
       period: 'Sep – Dec 2026',
@@ -87,7 +90,62 @@ export const profile = {
       stack: ['Go', 'PostgreSQL', 'Temporal', 'Docker'],
     },
     {
+      slug: 'mconnect',
+      group: 'work',
+      title: 'Mconnect',
+      type: 'Android app',
+      period: 'Jun – Dec 2026',
+      commits: '20+',
+      summary:
+        'The Android companion to MMS for staff: attendance, site visits, client visits, bookings and driver trips from the phone.',
+      overview:
+        'Field and office staff use Mconnect to do on the phone what the MMS web platform does at a desk, including marking attendance, handling site visits and creating bookings.',
+      built: [
+        'Site visit and client visit flows: QR scan to mark arrival with GPS, background meeting recording and outcome screens.',
+        'Voice typing for remarks in Tamil, Tanglish and English.',
+        'Booking from the layout map, and automatic booking source mapping from the visit.',
+        'A site visit analysis screen that brings the web report to the phone.',
+        'Attendance improvements, including limits on how old a location fix can be.',
+        'Driver trip management with new API integrations.',
+      ],
+      how: [
+        'Written in Kotlin with an MVVM architecture and coroutines.',
+        'Talks to the platform APIs through Retrofit, with OTP sign-in.',
+      ],
+      challenge: '',
+      result: '',
+      stack: ['Kotlin', 'Android', 'Retrofit', 'Coroutines', 'MVVM'],
+    },
+    {
+      slug: 'foundationchat',
+      group: 'work',
+      title: 'FoundationChat',
+      type: 'iOS app',
+      period: 'May – Jul 2026',
+      commits: '40+',
+      summary:
+        'The iOS staff app for MMS, with chat, attendance, bookings and site visits, built on the open-source FoundationChat project.',
+      overview:
+        'Started from the open-source SwiftUI chat app FoundationChat by Dimillian, then extended into a staff app that connects to the MMS platform.',
+      built: [
+        'Chat features: replies, reactions, voice messages, emoji keyboard, group creation and delivery tracking.',
+        'Attendance, profile and home screens.',
+        'Location tracking with a consent flow and push notification sync.',
+        'Booking, site visit tracking, post-sales, land inspection and loan modules.',
+        'Task management, project expenses and more reliable file uploads.',
+        'Matching the behaviour of the Android app and web module.',
+      ],
+      how: [
+        'Native SwiftUI app connected to the platform backend.',
+        'Sign-in state kept in the Keychain, with cleanup on logout and reinstall.',
+      ],
+      challenge: '',
+      result: '',
+      stack: ['Swift', 'SwiftUI', 'iOS'],
+    },
+    {
       slug: 'autoenhance',
+      group: 'more',
       title: 'AutoEnhance',
       type: 'AI web application',
       period: 'Feb – Mar 2026',
@@ -114,6 +172,7 @@ export const profile = {
     },
     {
       slug: 'gate-guard',
+      group: 'more',
       title: 'Gate Guard',
       type: 'Web application',
       period: '',
@@ -143,13 +202,6 @@ export const profile = {
       link: '',
     },
     {
-      title: 'Staff mobile apps',
-      description:
-        'Worked on Android and iOS apps for field and office staff: attendance, chat, site visits and bookings.',
-      tags: ['Kotlin', 'Swift', 'SwiftUI'],
-      link: '',
-    },
-    {
       title: 'Tamil astrology and marriage bio-data',
       description:
         'Worked on horoscope matching and bio-data PDF features for the web, and built screens for the mobile app.',
@@ -173,4 +225,5 @@ export const profile = {
   spokenLanguages: ['English', 'Tamil'],
   email: 'mohamedsabeer6142@gmail.com',
   github: 'https://github.com/SafeerMohamed',
+  linkedin: 'https://www.linkedin.com/in/mohamed-safeer-k-34709728b/',
 }
