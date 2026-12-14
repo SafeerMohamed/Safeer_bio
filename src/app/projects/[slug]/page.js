@@ -2,7 +2,7 @@ import { Suspense } from 'react'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { profile } from '@/content'
-import ScrollReveal from '../../scroll-reveal'
+import Effects from '../../effects'
 import { ArrowIcon, ArrowLeftIcon, Backdrop, MailIcon, SiteFooter, SiteNav, pad } from '../../ui'
 
 export function generateStaticParams() {
@@ -67,7 +67,7 @@ async function CaseStudy({ params }) {
 
   return (
     <>
-      <ScrollReveal />
+      <Effects />
       <main id="top" className="container case">
         <Link className="back-link" href="/#projects"><ArrowLeftIcon /> All projects</Link>
 

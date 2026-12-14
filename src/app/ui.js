@@ -48,6 +48,7 @@ export function Backdrop() {
       <span className="blob blob-a" />
       <span className="blob blob-b" />
       <span className="blob blob-c" />
+      <span className="spotlight" />
     </div>
   )
 }

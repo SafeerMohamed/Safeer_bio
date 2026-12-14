@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import { profile } from '@/content'
-import ScrollReveal from './scroll-reveal'
+import Effects from './effects'
+import HeroScene from './hero-scene'
+import Typed from './typed'
 import {
   ArrowIcon,
   ArrowUpRightIcon,
@@ -15,6 +17,7 @@ import {
 
 const roles = profile.role.split(' | ')
 const allSkills = profile.skills.flatMap(({ items }) => items)
+const skillAreas = ['lang', 'web', 'backend', 'ai', 'tools']
 const projectGroups = [
   { id: 'work', label: 'Work projects' },
   { id: 'more', label: 'More projects' },
@@ -51,13 +54,14 @@ function Section({ id, index, title, children }) {
 export default function Home() {
   return (
     <>
-      <ScrollReveal />
+      <Effects />
 
       <Backdrop />
       <SiteNav />
 
       <main id="top">
         <section className="hero container">
+          <HeroScene />
           <div className="hero-copy">
             <p className="pill">
               <span className="pill-dot" />
@@ -66,7 +70,7 @@ export default function Home() {
             <h1>
               Hi, I&apos;m <span className="gradient-text">{profile.name}</span>.
             </h1>
-            <p className="lead">{profile.intro}</p>
+            <p className="lead">I build <Typed words={profile.typed} /></p>
             <div className="actions">
               <a className="button" href="#projects">See my work <ArrowIcon /></a>
               <a className="button ghost" href="#contact">Contact me</a>
@@ -107,10 +111,18 @@ export default function Home() {
         </div>
 
         <Section id="about" index="01" title="About">
-          <p className="about-text" data-reveal>{profile.about}</p>
-          <div className="skill-grid">
+          <div className="bento">
+            <article className="card bento-about" data-reveal>
+              <span className="label">Who I am</span>
+              <p>{profile.about}</p>
+            </article>
             {profile.skills.map(({ group, items }, index) => (
-              <article className="card skill-card" key={group} data-reveal style={{ '--i': index % 3 }}>
+              <article
+                className={`card skill-card area-${skillAreas[index]}`}
+                key={group}
+                data-reveal
+                style={{ '--i': (index + 1) % 3 }}
+              >
                 <h3>{group}</h3>
                 <ul className="chips">
                   {items.map((skill) => <li key={skill}>{skill}</li>)}
