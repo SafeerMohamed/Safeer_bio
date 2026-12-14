@@ -5,7 +5,6 @@ import { profile } from '@/content'
 // on WhatsApp, LinkedIn and others. Used by the opengraph-image.js files.
 export const size = { width: 1200, height: 630 }
 
-const initials = profile.name.split(' ').map((word) => word[0]).join('')
 const gradient = 'linear-gradient(120deg, #c6f55f, #2dd4bf)'
 
 export function previewImage({ kicker, title, subtitle, text }) {
@@ -35,12 +34,12 @@ export function previewImage({ kicker, title, subtitle, text }) {
               height: 84,
               borderRadius: 42,
               backgroundImage: gradient,
-              color: '#0a0d12',
-              fontSize: 34,
-              fontWeight: 700,
             }}
           >
-            {initials}
+            <svg width="54" height="54" viewBox="0 0 64 64" fill="none" stroke="#0a0d12" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M11 47V20l8.5 13L28 20v27" />
+              <path d="M52 26C50.5 20.5 38.5 20 38.5 27.5c0 7 14.5 4.5 14.5 12.5S40.5 49 38 43" />
+            </svg>
           </div>
           <div style={{ display: 'flex', fontSize: 30, color: '#8e99ab' }}>{kicker}</div>
         </div>

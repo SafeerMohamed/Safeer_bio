@@ -2,7 +2,6 @@ import Link from 'next/link'
 import { profile } from '@/content'
 
 const year = new Date().getFullYear()
-const initials = profile.name.split(' ').map((word) => word[0]).join('')
 
 const iconProps = {
   viewBox: '0 0 24 24',
@@ -15,6 +14,14 @@ const iconProps = {
   strokeLinejoin: 'round',
   'aria-hidden': true,
 }
+
+// My MS monogram, drawn with two strokes. It is also the favicon (see icon.svg).
+export const Logo = () => (
+  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+    <path d="M11 47V20l8.5 13L28 20v27" />
+    <path d="M52 26C50.5 20.5 38.5 20 38.5 27.5c0 7 14.5 4.5 14.5 12.5S40.5 49 38 43" />
+  </svg>
+)
 
 export const ArrowIcon = () => (
   <svg {...iconProps}><path d="M5 12h14M13 6l6 6-6 6" /></svg>
@@ -67,7 +74,7 @@ export function SiteNav() {
   return (
     <header className="nav">
       <Link href="/#top" className="brand">
-        <span className="monogram"><span>{initials}</span></span>
+        <span className="monogram"><span><Logo /></span></span>
         <span className="brand-text">
           <strong>{profile.name}</strong>
           <small>{profile.role.split(' | ')[0]}</small>
@@ -133,10 +140,10 @@ export function SiteFooter() {
 
         <div className="foot-bar">
           <span className="foot-brand">
-            <b>{initials}</b>
+            <b><Logo /></b>
             © {year} {profile.name}
           </span>
-          <span className="foot-note">Built with Next.js and a lot of commits.</span>
+          <span className="foot-note">Built with Next.js, one section at a time.</span>
           <a className="foot-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
         </div>
       </div>

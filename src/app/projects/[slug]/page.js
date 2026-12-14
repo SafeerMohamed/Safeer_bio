@@ -2,7 +2,6 @@ import { Suspense } from 'react'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { profile } from '@/content'
-import { projectStats } from '@/project-stats'
 import Effects from '../../effects'
 import { ArrowIcon, ArrowLeftIcon, Backdrop, MailIcon, SiteFooter, SiteNav, pad } from '../../ui'
 
@@ -21,10 +20,6 @@ export async function generateMetadata({ params }) {
     openGraph: { title, description: project.summary, type: 'article' },
   }
 }
-
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-const monthName = (key) => MONTHS[Number(key.slice(5, 7)) - 1]
-const dayLabel = (iso) => `${Number(iso.slice(8, 10))} ${monthName(iso)} ${iso.slice(0, 4)}`
 
 // Each project gets its own accent colour, so the pages do not all look alike.
 const tones = {
@@ -60,40 +55,16 @@ async function CaseStudy({ params }) {
   const project = profile.projects[index]
   const next = profile.projects[(index + 1) % profile.projects.length]
 
-  const stats = projectStats[slug]
-  const peak = stats ? Math.max(...stats.months.map(([, count]) => count)) : 0
   const prev = profile.projects[(index - 1 + profile.projects.length) % profile.projects.length]
 
   const facts = [
     { label: 'Type', value: project.type },
     { label: 'Timeline', value: project.period },
-    stats && { label: 'My commits', value: String(stats.commits) },
-    stats && { label: 'Days I committed', value: String(stats.activeDays) },
-  ].filter(Boolean).filter(({ value }) => value)
+  ].filter(({ value }) => value)
 
   // Sections with nothing to say are left out, so nothing on the page is filler.
   const sections = [
     { label: 'Overview', body: project.overview && <p className="case-lead">{project.overview}</p> },
-    stats && {
-      label: 'Activity',
-      body: (
-        <div className="activity">
-          <div className="bars" role="img"
-            aria-label={`Commits per month: ${stats.months.map(([key, count]) => `${monthName(key)} ${count}`).join(', ')}`}>
-            {stats.months.map(([key, count]) => (
-              <div className={count === peak ? 'bar is-peak' : 'bar'} key={key}>
-                <b>{count}</b>
-                <i style={{ '--h': peak ? count / peak : 0 }} />
-                <span>{monthName(key)}</span>
-              </div>
-            ))}
-          </div>
-          <p className="activity-note">
-            Commits I wrote each month, {dayLabel(stats.first)} to {dayLabel(stats.last)}. Counted from GitHub, merge commits left out.
-          </p>
-        </div>
-      ),
-    },
     project.built.length > 0 && {
       label: 'What I worked on',
       body: <ul className="points">{project.built.map((item) => <li key={item}>{item}</li>)}</ul>,
@@ -104,7 +75,7 @@ async function CaseStudy({ params }) {
     },
     project.challenge && { label: 'The hard part', body: <p className="case-lead">{project.challenge}</p> },
     project.result && { label: 'Result', body: <p className="case-lead">{project.result}</p> },
-  ].filter(Boolean).filter(({ body }) => body)
+  ].filter(({ body }) => body)
 
   return (
     <>

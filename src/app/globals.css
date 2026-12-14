@@ -132,9 +132,8 @@ main { overflow-x: clip; }
   border-radius: 50%;
   background: #0d1219;
   color: var(--accent);
-  font-size: 0.78rem;
-  font-weight: 700;
 }
+.monogram span svg { width: 64%; height: 64%; }
 .brand-text { display: grid; line-height: 1.2; }
 .brand-text strong { font-family: var(--font-display), sans-serif; font-size: 0.95rem; font-weight: 600; }
 .brand-text small { color: var(--muted); font-family: var(--font-mono), monospace; font-size: 0.68rem; letter-spacing: 0.02em; }
@@ -730,16 +729,6 @@ span.project-link { margin-top: 0.25rem; }
 .case-lead { color: var(--text); font-size: 1.2rem; line-height: 1.7; }
 .case-content .points li::before { background: var(--pa); box-shadow: 0 0 10px color-mix(in srgb, var(--pa) 60%, transparent); }
 
-/* Commits per month: a plain bar chart of real numbers. */
-.activity { padding: 1.3rem 1.4rem 1.1rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
-.bars { display: flex; align-items: flex-end; gap: clamp(0.4rem, 2vw, 1rem); height: 11rem; }
-.bar { display: grid; flex: 1; grid-template-rows: auto 1fr auto; justify-items: center; gap: 0.35rem; height: 100%; min-width: 0; }
-.bar b { color: var(--soft); font-family: var(--font-mono), monospace; font-size: 0.78rem; font-weight: 500; }
-.bar i { align-self: end; width: 100%; max-width: 3.2rem; height: calc(var(--h) * 100%); min-height: 3px; border-radius: 8px 8px 3px 3px; background: color-mix(in srgb, var(--pa) 45%, transparent); transform-origin: bottom; transition: scale 0.8s var(--ease); }
-.bar.is-peak i { background: var(--pa); box-shadow: 0 0 24px color-mix(in srgb, var(--pa) 45%, transparent); }
-.bar span { color: var(--muted); font-size: 0.78rem; }
-[data-reveal-ready] [data-reveal]:not([data-reveal='in']) .bar i { scale: 1 0; }
-.activity-note { margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; }
 
 .case-row { display: grid; grid-template-columns: 15rem 1fr; gap: 1.5rem 3rem; padding-block: 2.5rem; border-bottom: 1px solid var(--border); }
 .case-row h2 { display: flex; align-items: baseline; gap: 0.8rem; font-size: 1.3rem; }
@@ -778,10 +767,10 @@ span.project-link { margin-top: 0.25rem; }
 .cta .button:hover svg { transform: none; }
 
 /* ---------- Footer ---------- */
-.site-footer { position: relative; margin-top: clamp(3rem, 8vw, 6rem); padding-top: clamp(3rem, 7vw, 5rem); overflow: hidden; border-top: 1px solid var(--border); background: linear-gradient(180deg, transparent, rgba(198, 245, 95, 0.04) 60%, rgba(45, 212, 191, 0.06)); }
+.site-footer { position: relative; margin-top: clamp(3rem, 8vw, 6rem); padding-top: clamp(2.5rem, 5vw, 3.5rem); overflow: hidden; border-top: 1px solid var(--border); background: linear-gradient(180deg, transparent, rgba(198, 245, 95, 0.04) 60%, rgba(45, 212, 191, 0.06)); }
 .site-footer a { transition: color 0.2s; }
 .site-footer a:hover { color: var(--accent); }
-.foot-mail { display: inline-flex; align-items: center; gap: 1rem; max-width: 100%; margin-bottom: clamp(2.5rem, 6vw, 4.5rem); padding-bottom: 0.6rem; border-bottom: 2px solid var(--border-strong); font-family: var(--font-display), sans-serif; font-size: clamp(1.35rem, 4.6vw, 3.4rem); font-weight: 700; letter-spacing: -0.03em; overflow-wrap: anywhere; transition: border-color 0.25s, color 0.25s; }
+.foot-mail { display: inline-flex; align-items: center; gap: 1rem; max-width: 100%; margin-bottom: clamp(2rem, 4vw, 3rem); padding-bottom: 0.6rem; border-bottom: 2px solid var(--border-strong); font-family: var(--font-display), sans-serif; font-size: clamp(1.35rem, 4.6vw, 3.4rem); font-weight: 700; letter-spacing: -0.03em; overflow-wrap: anywhere; transition: border-color 0.25s, color 0.25s; }
 .foot-mail svg { flex: none; width: 1em; height: 1em; transition: transform 0.3s var(--ease); }
 .foot-mail:hover { border-color: var(--accent); }
 .foot-mail:hover svg { transform: translate(4px, -4px); }
@@ -790,12 +779,13 @@ span.project-link { margin-top: 0.25rem; }
 .foot-cols ul { display: grid; gap: 0.55rem; }
 .foot-cols a { color: var(--soft); }
 .foot-all { color: var(--accent) !important; }
-.foot-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: clamp(3rem, 7vw, 5rem); padding-block: 1.4rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.88rem; }
+.foot-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: clamp(2rem, 4vw, 3rem); padding-block: 1.2rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.88rem; }
 .foot-brand { display: inline-flex; align-items: center; gap: 0.7rem; color: var(--soft); }
+.foot-brand b svg { width: 62%; height: 62%; }
 .foot-brand b { display: grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid var(--border-strong); border-radius: 50%; color: var(--accent); font-family: var(--font-mono), monospace; font-size: 0.7rem; }
 .foot-top { margin-left: auto; padding: 0.55rem 1.1rem; border: 1px solid var(--border-strong); border-radius: 999px; color: var(--text); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
 .foot-top:hover { border-color: var(--accent); }
-.foot-mark { margin-top: 0.5rem; margin-bottom: -0.2em; text-align: center; font-family: var(--font-display), sans-serif; font-size: clamp(5.5rem, 24vw, 21rem); font-weight: 800; line-height: 0.82; letter-spacing: -0.05em; text-transform: uppercase; color: transparent; -webkit-text-stroke: 1px rgba(215, 230, 255, 0.14); user-select: none; }
+.foot-mark { margin-top: 0.5rem; padding-bottom: 0.12em; text-align: center; font-family: var(--font-display), sans-serif; font-size: clamp(4.5rem, 17vw, 15rem); font-weight: 800; line-height: 1; letter-spacing: -0.05em; text-transform: uppercase; color: transparent; background: linear-gradient(180deg, rgba(198, 245, 95, 0.55), rgba(45, 212, 191, 0.12)); -webkit-background-clip: text; background-clip: text; -webkit-text-stroke: 1.5px rgba(198, 245, 95, 0.4); user-select: none; }
 
 /* ---------- Scroll reveal (see scroll-reveal.js) ---------- */
 [data-reveal-ready] [data-reveal] {
