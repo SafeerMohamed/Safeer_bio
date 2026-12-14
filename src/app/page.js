@@ -53,6 +53,18 @@ function Section({ id, index, title, children }) {
   )
 }
 
+// A big line of text between sections, written in my own words.
+const Quote = ({ quote }) => (
+  <section className="quote" aria-label={quote.label}>
+    <p className="label quote-label container">( {quote.label} )</p>
+    <blockquote>
+      {quote.lines.map(({ text, tone }, number) => (
+        <p key={text} className={`quote-line tone-${tone}`} data-reveal style={{ '--i': number }}>{text}</p>
+      ))}
+    </blockquote>
+  </section>
+)
+
 export default function Home() {
   return (
     <>
@@ -214,6 +226,8 @@ export default function Home() {
           </div>
         </section>
 
+        <Quote quote={profile.quotes[0]} />
+
         <Section id="skills" index="02" title="Skills">
           {/* A 3D drum: scrolling turns it, so each group of skills comes to the front in turn. */}
           <div className="pin" data-pin="drum">
@@ -277,6 +291,8 @@ export default function Home() {
             ))}
           </div>
         </Section>
+
+        <Quote quote={profile.quotes[1]} />
 
         <Section id="projects" index="04" title="Projects">
           {/* A pinned gallery: scrolling slides the project cards sideways. */}
@@ -365,6 +381,8 @@ export default function Home() {
             </article>
           </div>
         </Section>
+
+        <Quote quote={profile.quotes[2]} />
 
         <section id="contact" className="container">
           <div className="cta" data-reveal data-scroll>

@@ -5,6 +5,34 @@ export const profile = {
   intro: 'I build and deploy web applications, backend services and AI-powered systems.',
   // Phrases typed out after "I build" in the hero.
   typed: ['web applications', 'backend services', 'AI-powered systems', 'Android and iOS apps'],
+  // Short lines about how I work, shown as big quote bands between the sections.
+  // Each line has a tone: plain, accent, teal, blue or outline.
+  quotes: [
+    {
+      label: 'On code',
+      lines: [
+        { text: 'Clean code', tone: 'plain' },
+        { text: 'is a kindness', tone: 'accent' },
+        { text: 'to whoever reads it next.', tone: 'outline' },
+      ],
+    },
+    {
+      label: 'On work',
+      lines: [
+        { text: 'Real users.', tone: 'teal' },
+        { text: 'Real data.', tone: 'plain' },
+        { text: 'Real deadlines.', tone: 'accent' },
+      ],
+    },
+    {
+      label: 'On building',
+      lines: [
+        { text: 'Good software feels simple', tone: 'plain' },
+        { text: 'because someone', tone: 'outline' },
+        { text: 'did the hard thinking.', tone: 'blue' },
+      ],
+    },
+  ],
   // Shown in the code window at the top of the page.
   coreStack: ['Next.js', 'Node.js', 'PostgreSQL', 'Python'],
   // How I work: three steps, taken from the resume.
@@ -51,7 +79,7 @@ export const profile = {
       title: 'MMS Web',
       type: 'Business management platform',
       period: 'May – Nov 2026',
-      commits: '800+',
+      commits: '873',
       summary:
         'A company-wide web platform for a real estate business, covering telecalling, marketing, bookings, post-sales, collections, attendance and reporting.',
       overview:
@@ -77,7 +105,7 @@ export const profile = {
       title: 'Telecalling backend service',
       type: 'Backend service',
       period: 'Sep – Dec 2026',
-      commits: '190+',
+      commits: '230',
       summary:
         'A Go service that handles call tracking, follow-ups and dashboards for a telecalling team, with background jobs on Temporal.',
       overview:
@@ -104,7 +132,7 @@ export const profile = {
       title: 'Mconnect',
       type: 'Android app',
       period: 'Jun – Dec 2026',
-      commits: '20+',
+      commits: '24',
       summary:
         'The Android companion to MMS for staff: attendance, site visits, client visits, bookings and driver trips from the phone.',
       overview:
@@ -131,7 +159,7 @@ export const profile = {
       title: 'FoundationChat',
       type: 'iOS app',
       period: 'May – Jul 2026',
-      commits: '40+',
+      commits: '49',
       summary:
         'The iOS staff app for MMS, with chat, attendance, bookings and site visits, built on the open-source FoundationChat project.',
       overview:
@@ -158,7 +186,7 @@ export const profile = {
       title: 'AutoEnhance',
       type: 'AI web application',
       period: 'Feb – Mar 2026',
-      commits: '50+',
+      commits: '51',
       summary:
         'AI photo enhancement for low-light and real estate images, with HDR merging, window pulling and sky replacement.',
       overview:

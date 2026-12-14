@@ -93,10 +93,54 @@ export function SiteNav() {
 }
 
 export function SiteFooter() {
+  const featured = profile.projects.filter(({ group }) => group === 'work')
   return (
-    <footer className="container">
-      <span>© {year} {profile.name}</span>
-      <a href="#top">Back to top ↑</a>
+    <footer className="site-footer">
+      <div className="container">
+        <p className="label">( Get in touch )</p>
+        <a className="foot-mail" href={`mailto:${profile.email}`}>
+          <span>{profile.email}</span>
+          <ArrowUpRightIcon />
+        </a>
+
+        <div className="foot-cols">
+          <nav aria-label="Pages">
+            <h3>Pages</h3>
+            <ul>
+              {navLinks.map(([id, label]) => (
+                <li key={id}><Link href={`/#${id}`}>{label}</Link></li>
+              ))}
+            </ul>
+          </nav>
+          <nav aria-label="Projects">
+            <h3>Work</h3>
+            <ul>
+              {featured.map(({ slug, title }) => (
+                <li key={slug}><Link href={`/projects/${slug}`}>{title}</Link></li>
+              ))}
+              <li><Link href="/#projects" className="foot-all">All projects →</Link></li>
+            </ul>
+          </nav>
+          <nav aria-label="Elsewhere">
+            <h3>Elsewhere</h3>
+            <ul>
+              <li><a href={profile.github} target="_blank" rel="noreferrer">GitHub</a></li>
+              <li><a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></li>
+              <li><a href={`mailto:${profile.email}`}>Email</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <div className="foot-bar">
+          <span className="foot-brand">
+            <b>{initials}</b>
+            © {year} {profile.name}
+          </span>
+          <span className="foot-note">Built with Next.js and a lot of commits.</span>
+          <a className="foot-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+        </div>
+      </div>
+      <p className="foot-mark" aria-hidden="true">Safeer</p>
     </footer>
   )
 }
