@@ -21,7 +21,6 @@ const [firstName, ...restName] = profile.name.split(' ')
 const lastName = restName.join(' ')
 const featured = profile.projects[0]
 const allSkills = profile.skills.flatMap(({ items }) => items)
-const skillAreas = ['lang', 'web', 'backend', 'ai', 'chain', 'tools']
 const projectGroups = [
   { id: 'work', label: 'Work projects' },
   { id: 'more', label: 'More projects' },
@@ -190,21 +189,36 @@ export default function Home() {
         </section>
 
         <Section id="skills" index="02" title="Skills">
-          <div className="bento">
-            {profile.skills.map(({ group, items }, index) => (
-              <article
-                className={`card skill-card area-${skillAreas[index]}`}
-                key={group}
-                data-reveal
-                data-scroll
-                style={{ '--i': (index + 1) % 3, '--depth': [1, 0.7, 1.3, 0.55, 1.1, 0.85][index % 6], '--dx': index % 2 ? '56px' : '-56px' }}
-              >
-                <h3>{group}</h3>
-                <ul className="chips">
-                  {items.map((skill) => <li key={skill}>{skill}</li>)}
-                </ul>
-              </article>
-            ))}
+          {/* A 3D drum: scrolling turns it, so each group of skills comes to the front in turn. */}
+          <div className="pin" data-pin="drum">
+            <div className="pin-track">
+              <div className="pin-stage">
+                <div className="pin-top">
+                  <p className="label">( What I work with )</p>
+                  <span className="pin-count" style={{ '--total': profile.skills.length }} aria-hidden="true" />
+                </div>
+                <div className="drum-scene">
+                  <div
+                    className="drum-ring"
+                    style={{
+                      '--step': `${360 / profile.skills.length}deg`,
+                      '--span': `${(360 / profile.skills.length) * (profile.skills.length - 1)}deg`,
+                    }}
+                  >
+                    {profile.skills.map(({ group, items }, k) => (
+                      <article className="drum-card" key={group} data-item style={{ '--k': k }}>
+                        <span className="drum-no">{pad(k + 1)}</span>
+                        <h3>{group}</h3>
+                        <ul className="chips">
+                          {items.map((skill) => <li key={skill}>{skill}</li>)}
+                        </ul>
+                      </article>
+                    ))}
+                  </div>
+                </div>
+                <div className="pin-bar" aria-hidden="true" />
+              </div>
+            </div>
           </div>
         </Section>
 
@@ -215,7 +229,7 @@ export default function Home() {
                 <div className="card">
                   <h3>{title}</h3>
                   <ul className="points">
-                    {points.map((point) => <li key={point}>{point}</li>)}
+                    {points.map((point) => <li key={point} data-scroll>{point}</li>)}
                   </ul>
                 </div>
               </article>
@@ -224,26 +238,38 @@ export default function Home() {
         </Section>
 
         <Section id="projects" index="04" title="Projects">
-          {projectGroups.map(({ id, label }) => (
-            <div key={id}>
-              <h3 className="sub-head" data-reveal>{label}</h3>
-              <div className="project-grid">
-                {profile.projects.map((project, index) => project.group === id && (
-                  <article className="card project" key={project.slug} data-reveal data-scroll style={{ '--i': index % 2, '--depth': index % 2 ? 0.7 : 1.1, '--dx': index % 2 ? '64px' : '-64px' }}>
-                    <span className="project-no">{pad(index + 1)} · {project.type}</span>
-                    <h4>
-                      <Link className="stretched" href={`/projects/${project.slug}`}>{project.title}</Link>
-                    </h4>
-                    <p>{project.summary}</p>
-                    <ul className="chips">
-                      {project.stack.map((tag) => <li key={tag}>{tag}</li>)}
-                    </ul>
-                    <span className="project-link">Read case study <ArrowIcon /></span>
-                  </article>
-                ))}
+          {/* A pinned gallery: scrolling slides the project cards sideways. */}
+          <div className="pin" data-pin="rail">
+            <div className="pin-track">
+              <div className="pin-stage">
+                <div className="pin-top">
+                  <p className="label">( Keep scrolling )</p>
+                  <span className="pin-count" style={{ '--total': profile.projects.length }} aria-hidden="true" />
+                </div>
+                <div className="rail-view">
+                  <div className="rail">
+                    {profile.projects.map((project, index) => (
+                      <article className="rail-card" key={project.slug} data-item>
+                        <div className="rail-meta">
+                          <span className="project-no">{pad(index + 1)} · {project.type}</span>
+                          <span className="rail-tag">{projectGroups.find((group) => group.id === project.group)?.label}</span>
+                        </div>
+                        <h4>
+                          <Link className="stretched" href={`/projects/${project.slug}`}>{project.title}</Link>
+                        </h4>
+                        <p>{project.summary}</p>
+                        <ul className="chips">
+                          {project.stack.map((tag) => <li key={tag}>{tag}</li>)}
+                        </ul>
+                        <span className="project-link">Read case study <ArrowIcon /></span>
+                      </article>
+                    ))}
+                  </div>
+                </div>
+                <div className="pin-bar" aria-hidden="true" />
               </div>
             </div>
-          ))}
+          </div>
 
           <h3 className="sub-head" data-reveal>Other work</h3>
           <div className="other-grid">
@@ -265,21 +291,33 @@ export default function Home() {
         </Section>
 
         <Section id="education" index="05" title="Education">
-          <div className="edu-grid">
-            <article className="card" data-reveal data-scroll style={{ '--i': 0, '--depth': 0.8, '--dx': '-56px' }}>
-              <span className="label">Degree</span>
-              <h3>{profile.education.degree}</h3>
-              <p>{profile.education.school}</p>
-              <p className="years">{profile.education.years}</p>
+          {/* Cards stack up like a deck: each one slides over the last, which shrinks and dims. */}
+          <div className="edu-stack">
+            <article className="edu-card" data-stack style={{ '--n': 0 }}>
+              <div className="edu-side">
+                <span className="edu-no">01</span>
+                <span className="label">Degree</span>
+              </div>
+              <div>
+                <h3>{profile.education.degree}</h3>
+                <p>{profile.education.school}</p>
+                <p className="years">{profile.education.years}</p>
+              </div>
             </article>
-            <article className="card" data-reveal data-scroll style={{ '--i': 1, '--depth': 1.2, '--dx': '0px' }}>
-              <span className="label">Certifications</span>
+            <article className="edu-card" data-stack style={{ '--n': 1 }}>
+              <div className="edu-side">
+                <span className="edu-no">02</span>
+                <span className="label">Certifications</span>
+              </div>
               <ul className="points">
                 {profile.certifications.map((item) => <li key={item}>{item}</li>)}
               </ul>
             </article>
-            <article className="card" data-reveal data-scroll style={{ '--i': 2, '--depth': 0.6, '--dx': '56px' }}>
-              <span className="label">Languages</span>
+            <article className="edu-card" data-stack style={{ '--n': 2 }}>
+              <div className="edu-side">
+                <span className="edu-no">03</span>
+                <span className="label">Languages</span>
+              </div>
               <ul className="chips">
                 {profile.spokenLanguages.map((language) => <li key={language}>{language}</li>)}
               </ul>
@@ -288,10 +326,14 @@ export default function Home() {
         </Section>
 
         <section id="contact" className="container">
-          <div className="cta" data-reveal>
+          <div className="cta" data-reveal data-scroll>
+            <div className="cta-bg" aria-hidden="true">Let&apos;s talk &bull; Let&apos;s talk &bull; Let&apos;s talk &bull;</div>
             <span className="section-index">06 · Contact</span>
-            <h2>
-              Let&apos;s build something <span className="gradient-text">together</span>.
+            <h2 className="cta-title">
+              {["Let's", 'build', 'something'].map((word, i) => (
+                <span key={word}><span className="rise" style={{ '--w': i }}><span>{word}</span></span>{' '}</span>
+              ))}
+              <span className="rise" style={{ '--w': 3 }}><span className="gradient-text">together.</span></span>
             </h2>
             <p>Have a project or a role in mind? Send me a message.</p>
             <div className="actions">

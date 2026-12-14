@@ -23,6 +23,7 @@ export default function Effects() {
     const works = story ? [...story.querySelectorAll('.work')].sort((a, b) => a.dataset.k - b.dataset.k) : []
     const clamp01 = (value) => Math.min(Math.max(value, 0), 1)
     if (story && track && works.length && !reduced) root.dataset.storyReady = 'true'
+    if (!reduced) root.dataset.pinReady = 'true'
     // Story progress is eased, so the cards and robots glide even when the wheel jumps.
     let storyTarget = 0
     let storyNow = null
@@ -61,6 +62,54 @@ export default function Effects() {
       if (storyNow !== storyTarget) glideFrame = requestAnimationFrame(glide)
       else gliding = false
     }
+    // Other pinned sections: a turning drum (skills) and a sideways gallery (projects).
+    // Each has a .pin-track; --pp is how far through it you are, eased so it glides.
+    const pins = [...document.querySelectorAll('[data-pin]')].map((el) => ({
+      el,
+      kind: el.dataset.pin,
+      track: el.querySelector('.pin-track'),
+      rail: el.querySelector('.rail'),
+      items: [...el.querySelectorAll('[data-item]')],
+      now: null,
+      target: 0,
+    }))
+    const applyPin = (pin, pp) => {
+      const last = pin.items.length - 1
+      const nearest = Math.round(pp * last)
+      pin.el.style.setProperty('--pp', pp.toFixed(4))
+      pin.el.style.setProperty('--shown', String(nearest + 1))
+      if (pin.kind === 'drum') {
+        pin.items.forEach((item, k) => {
+          if (k === nearest) item.dataset.on = ''
+          else delete item.dataset.on
+        })
+      } else if (pin.rail) {
+        const view = pin.rail.parentElement
+        pin.el.style.setProperty('--max', `${Math.max(0, pin.rail.scrollWidth - view.clientWidth)}px`)
+        const middle = window.innerWidth / 2
+        for (const item of pin.items) {
+          const box = item.getBoundingClientRect()
+          const d = Math.min(Math.max((box.left + box.width / 2 - middle) / (window.innerWidth * 0.6), -1), 1)
+          item.style.setProperty('--d', d.toFixed(3))
+          item.style.setProperty('--ad', Math.abs(d).toFixed(3))
+        }
+      }
+    }
+    let pinsGliding = false
+    let pinsFrame = 0
+    const glidePins = () => {
+      let moving = false
+      for (const pin of pins) {
+        pin.now += (pin.target - pin.now) * 0.13
+        if (Math.abs(pin.target - pin.now) < 0.0004) pin.now = pin.target
+        else moving = true
+        applyPin(pin, pin.now)
+      }
+      if (moving) pinsFrame = requestAnimationFrame(glidePins)
+      else pinsGliding = false
+    }
+    // Education cards stack: the card under a newer one shrinks and dims (--k, 0 to 1).
+    const stackCards = [...document.querySelectorAll('[data-stack]')]
     let frame = 0
     const updateProgress = () => {
       frame = 0
@@ -82,6 +131,22 @@ export default function Effects() {
           glideFrame = requestAnimationFrame(glide)
         }
       }
+      for (const pin of pins) {
+        const span = pin.track.offsetHeight - window.innerHeight
+        pin.target = span > 0 ? clamp01(-pin.track.getBoundingClientRect().top / span) : 0
+        if (pin.now === null) pin.now = pin.target
+      }
+      if (pins.length && !pinsGliding) {
+        pinsGliding = true
+        pinsFrame = requestAnimationFrame(glidePins)
+      }
+      stackCards.forEach((card, i) => {
+        const next = stackCards[i + 1]
+        if (!next) return
+        const stuckAt = parseFloat(getComputedStyle(card).top) || 0
+        const covered = 1 - (next.getBoundingClientRect().top - stuckAt) / card.offsetHeight
+        card.style.setProperty('--k', clamp01(covered).toFixed(3))
+      })
       // --p: progress of an element through the viewport (0 entering, 1 leaving).
       for (const item of scrollItems) {
         const box = item.getBoundingClientRect()
@@ -97,6 +162,8 @@ export default function Effects() {
     window.addEventListener('resize', onScroll)
     cleanups.push(() => {
       delete root.dataset.storyReady
+      delete root.dataset.pinReady
+      cancelAnimationFrame(pinsFrame)
       cancelAnimationFrame(frame)
       cancelAnimationFrame(glideFrame)
       window.removeEventListener('scroll', onScroll)
@@ -175,6 +242,25 @@ export default function Effects() {
       }
       window.addEventListener('pointermove', onMove, { passive: true })
       cleanups.push(() => window.removeEventListener('pointermove', onMove))
+
+      // The contact buttons lean towards the cursor.
+      for (const button of document.querySelectorAll('.cta .button')) {
+        const lean = (event) => {
+          const box = button.getBoundingClientRect()
+          button.style.setProperty('--bx', `${((event.clientX - box.left) / box.width - 0.5) * 14}px`)
+          button.style.setProperty('--by', `${((event.clientY - box.top) / box.height - 0.5) * 10}px`)
+        }
+        const rest = () => {
+          button.style.setProperty('--bx', '0px')
+          button.style.setProperty('--by', '0px')
+        }
+        button.addEventListener('pointermove', lean)
+        button.addEventListener('pointerleave', rest)
+        cleanups.push(() => {
+          button.removeEventListener('pointermove', lean)
+          button.removeEventListener('pointerleave', rest)
+        })
+      }
     }
 
     // Scroll reveal.
