@@ -144,7 +144,7 @@ export default function Home() {
 
         <Section id="about" index="01" title="About">
           <div className="bento">
-            <article className="card bento-about" data-reveal>
+            <article className="card bento-about" data-reveal data-scroll style={{ '--depth': 0.45, '--dx': '-56px' }}>
               <span className="label">Who I am</span>
               <p>{profile.about}</p>
             </article>
@@ -153,7 +153,8 @@ export default function Home() {
                 className={`card skill-card area-${skillAreas[index]}`}
                 key={group}
                 data-reveal
-                style={{ '--i': (index + 1) % 3 }}
+                data-scroll
+                style={{ '--i': (index + 1) % 3, '--depth': [1, 0.7, 1.3, 0.55, 1.1, 0.85][index % 6], '--dx': index % 2 ? '56px' : '-56px' }}
               >
                 <h3>{group}</h3>
                 <ul className="chips">
@@ -165,9 +166,9 @@ export default function Home() {
         </Section>
 
         <Section id="experience" index="02" title="Experience">
-          <div className="timeline">
+          <div className="timeline" data-scroll>
             {profile.experience.map(({ title, points }) => (
-              <article className="timeline-item" key={title} data-reveal>
+              <article className="timeline-item" key={title} data-reveal style={{ '--dx': '-56px' }}>
                 <div className="card">
                   <h3>{title}</h3>
                   <ul className="points">
@@ -185,7 +186,7 @@ export default function Home() {
               <h3 className="sub-head" data-reveal>{label}</h3>
               <div className="project-grid">
                 {profile.projects.map((project, index) => project.group === id && (
-                  <article className="card project" key={project.slug} data-reveal style={{ '--i': index % 2 }}>
+                  <article className="card project" key={project.slug} data-reveal data-scroll style={{ '--i': index % 2, '--depth': index % 2 ? 0.7 : 1.1, '--dx': index % 2 ? '64px' : '-64px' }}>
                     <span className="project-no">{pad(index + 1)} · {project.type}</span>
                     <h4>
                       <Link className="stretched" href={`/projects/${project.slug}`}>{project.title}</Link>
@@ -204,7 +205,7 @@ export default function Home() {
           <h3 className="sub-head" data-reveal>Other work</h3>
           <div className="other-grid">
             {profile.otherWork.map((item, index) => (
-              <article className="card other" key={item.title} data-reveal style={{ '--i': index % 2 }}>
+              <article className="card other" key={item.title} data-reveal data-scroll style={{ '--i': index % 2, '--depth': index % 2 ? 0.7 : 1.1, '--dx': index % 2 ? '64px' : '-64px' }}>
                 <h4>{item.title}</h4>
                 <p>{item.description}</p>
                 <ul className="chips">
@@ -222,19 +223,19 @@ export default function Home() {
 
         <Section id="education" index="04" title="Education">
           <div className="edu-grid">
-            <article className="card" data-reveal style={{ '--i': 0 }}>
+            <article className="card" data-reveal data-scroll style={{ '--i': 0, '--depth': 0.8, '--dx': '-56px' }}>
               <span className="label">Degree</span>
               <h3>{profile.education.degree}</h3>
               <p>{profile.education.school}</p>
               <p className="years">{profile.education.years}</p>
             </article>
-            <article className="card" data-reveal style={{ '--i': 1 }}>
+            <article className="card" data-reveal data-scroll style={{ '--i': 1, '--depth': 1.2, '--dx': '0px' }}>
               <span className="label">Certifications</span>
               <ul className="points">
                 {profile.certifications.map((item) => <li key={item}>{item}</li>)}
               </ul>
             </article>
-            <article className="card" data-reveal style={{ '--i': 2 }}>
+            <article className="card" data-reveal data-scroll style={{ '--i': 2, '--depth': 0.6, '--dx': '56px' }}>
               <span className="label">Languages</span>
               <ul className="chips">
                 {profile.spokenLanguages.map((language) => <li key={language}>{language}</li>)}
