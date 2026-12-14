@@ -8,7 +8,7 @@ export const profile = {
   // Shown in the code window at the top of the page.
   coreStack: ['Next.js', 'Node.js', 'PostgreSQL', 'Python'],
   about:
-    'With two years of hands-on experience, I build and deploy scalable web applications and AI-powered systems with Next.js, Node.js, PostgreSQL and Python. I have practical experience in machine learning and backend API development, integrate AI models including OpenAI APIs into real applications, and deploy production systems with Docker on VPS environments. I have also worked on Go services and on Android, iOS and React Native apps. I care about clean architecture, backend engineering and AI-driven products.',
+    'With two years of hands-on experience, I build and deploy scalable web applications and AI-powered systems with Next.js, Node.js, PostgreSQL and Python. I have practical experience in machine learning and backend API development, integrate AI models including OpenAI APIs into real applications, and deploy production systems with Docker on VPS environments. I have also worked on Go services and on Android, iOS and React Native apps. I also have working knowledge of Bitcoin. I care about clean architecture, backend engineering and AI-driven products.',
   // Counted from GitHub on 8 Dec 2026. Commits include merge commits (about 1,380 without).
   stats: [
     { value: '2 yrs', label: 'Of experience' },
@@ -32,6 +32,7 @@ export const profile = {
     { group: 'Web and mobile', items: ['Next.js', 'React', 'HTML', 'CSS', 'Tailwind CSS', 'Bootstrap', 'React Native', 'Expo', 'SwiftUI'] },
     { group: 'Backend and data', items: ['Node.js', 'Express.js', 'REST APIs', 'FastAPI', 'PostgreSQL', 'MySQL', 'MongoDB', 'Convex', 'Firebase', 'Temporal'] },
     { group: 'AI and ML', items: ['Machine learning', 'OpenAI API', 'PyTorch', 'OpenCV', 'Image processing'] },
+    { group: 'Crypto', items: ['Bitcoin'] },
     { group: 'DevOps and tools', items: ['Docker', 'Git', 'Linux', 'CI/CD', 'VPS deployment', 'Postman', 'Playwright'] },
   ],
   // Featured projects. Each one gets its own page at /projects/<slug>.
@@ -233,7 +234,7 @@ export const profile = {
       description:
         'Contributed appointment booking and assistant workflows, plus responsive layout fixes.',
       tags: ['Next.js', 'React', 'TypeScript'],
-      link: 'https://clinic-os-web.vercel.app',
+      link: '',
     },
   ],
   education: {

@@ -6,7 +6,7 @@ import { profile } from '@/content'
 export const size = { width: 1200, height: 630 }
 
 const initials = profile.name.split(' ').map((word) => word[0]).join('')
-const gradient = 'linear-gradient(120deg, #f2b84b, #ff7a59)'
+const gradient = 'linear-gradient(120deg, #c6f55f, #2dd4bf)'
 
 export function previewImage({ kicker, title, subtitle, text }) {
   return new ImageResponse(
@@ -19,10 +19,10 @@ export function previewImage({ kicker, title, subtitle, text }) {
           flexDirection: 'column',
           justifyContent: 'space-between',
           padding: 72,
-          color: '#f3ece0',
-          backgroundColor: '#100e0c',
+          color: '#e9eef6',
+          backgroundColor: '#0a0d12',
           backgroundImage:
-            'radial-gradient(circle at 8% 0%, rgba(242, 184, 75, 0.2), transparent 45%), radial-gradient(circle at 100% 10%, rgba(255, 122, 89, 0.22), transparent 50%), radial-gradient(circle at 60% 120%, rgba(156, 199, 168, 0.14), transparent 50%)',
+            'radial-gradient(circle at 8% 0%, rgba(198, 245, 95, 0.2), transparent 45%), radial-gradient(circle at 100% 10%, rgba(45, 212, 191, 0.22), transparent 50%), radial-gradient(circle at 60% 120%, rgba(96, 165, 250, 0.14), transparent 50%)',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
@@ -35,14 +35,14 @@ export function previewImage({ kicker, title, subtitle, text }) {
               height: 84,
               borderRadius: 42,
               backgroundImage: gradient,
-              color: '#100e0c',
+              color: '#0a0d12',
               fontSize: 34,
               fontWeight: 700,
             }}
           >
             {initials}
           </div>
-          <div style={{ display: 'flex', fontSize: 30, color: '#a39a8b' }}>{kicker}</div>
+          <div style={{ display: 'flex', fontSize: 30, color: '#8e99ab' }}>{kicker}</div>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>
@@ -57,8 +57,8 @@ export function previewImage({ kicker, title, subtitle, text }) {
           >
             {title}
           </div>
-          <div style={{ display: 'flex', marginTop: 20, fontSize: 40, color: '#f2b84b' }}>{subtitle}</div>
-          <div style={{ display: 'flex', marginTop: 24, maxWidth: 980, fontSize: 28, lineHeight: 1.4, color: '#a39a8b' }}>
+          <div style={{ display: 'flex', marginTop: 20, fontSize: 40, color: '#c6f55f' }}>{subtitle}</div>
+          <div style={{ display: 'flex', marginTop: 24, maxWidth: 980, fontSize: 28, lineHeight: 1.4, color: '#8e99ab' }}>
             {text}
           </div>
         </div>

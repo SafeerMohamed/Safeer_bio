@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { profile } from '@/content'
 import Effects from './effects'
@@ -16,26 +17,10 @@ import {
 
 const roles = profile.role.split(' | ')
 const allSkills = profile.skills.flatMap(({ items }) => items)
-const skillAreas = ['lang', 'web', 'backend', 'ai', 'tools']
+const skillAreas = ['lang', 'web', 'backend', 'ai', 'chain', 'tools']
 const projectGroups = [
   { id: 'work', label: 'Work projects' },
   { id: 'more', label: 'More projects' },
-]
-
-const Key = ({ children }) => <span className="tk-key">{children}</span>
-const Prop = ({ children }) => <span className="tk-prop">{children}</span>
-const Str = ({ children }) => <span className="tk-str">{`'${children}'`}</span>
-
-const codeLines = [
-  <><Key>const</Key> <span className="tk-var">developer</span> = {'{'}</>,
-  <>{'  '}<Prop>name</Prop>: <Str>{profile.name}</Str>,</>,
-  <>{'  '}<Prop>roles</Prop>: [</>,
-  ...roles.map((role) => <>{'    '}<Str>{role}</Str>,</>),
-  <>{'  '}],</>,
-  <>{'  '}<Prop>stack</Prop>: [</>,
-  ...profile.coreStack.map((item) => <>{'    '}<Str>{item}</Str>,</>),
-  <>{'  '}],</>,
-  <>{'}'}</>,
 ]
 
 function Section({ id, index, title, children }) {
@@ -83,19 +68,40 @@ export default function Home() {
             </dl>
           </div>
 
-          <div className="hero-art" aria-hidden="true">
-            <div className="window">
-              <div className="window-bar">
-                <i /><i /><i />
-                <span>developer.js</span>
+          <div className="hero-art">
+            <div className="portrait">
+              <div className="portrait-frame">
+                <Image
+                  src="/safeer.jpg"
+                  alt="Portrait of Mohamed Safeer"
+                  width={700}
+                  height={875}
+                  sizes="(max-width: 900px) 80vw, 420px"
+                  priority
+                />
               </div>
-              <pre className="code">
-                <code>
-                  {codeLines.map((line, index) => (
-                    <span className="line" key={index}>{line}</span>
-                  ))}
-                </code>
-              </pre>
+
+              <svg className="badge" viewBox="0 0 120 120" aria-hidden="true">
+                <defs>
+                  <path id="badge-circle" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0" />
+                </defs>
+                <g className="badge-text">
+                  <text>
+                    <textPath href="#badge-circle">FULL STACK • AI • MOBILE • BACKEND •</textPath>
+                  </text>
+                </g>
+                <circle cx="60" cy="60" r="20" className="badge-core" />
+                <path d="M53 66 L67 54 M56 54 H67 V65" className="badge-arrow" />
+              </svg>
+
+              <div className="chip chip-code" aria-hidden="true">
+                <span><i className="tk-key">const</i> <i className="tk-var">role</i> =</span>
+                <span className="tk-str">&apos;{roles[0]}&apos;</span>
+              </div>
+              <div className="chip chip-stack" aria-hidden="true">
+                <span className="chip-dot" />
+                {profile.coreStack.slice(0, 3).join(' · ')}
+              </div>
             </div>
           </div>
         </section>
