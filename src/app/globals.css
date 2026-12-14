@@ -708,42 +708,91 @@ span.project-link { margin-top: 0.25rem; }
 .back-link svg { transition: transform 0.25s var(--ease); }
 .back-link:hover svg { transform: translateX(-3px); }
 
-.case-head { padding-block: 2.25rem 3rem; border-bottom: 1px solid var(--border); }
-.case-head > * { animation: rise 0.8s var(--ease) both; }
-.case-head > :nth-child(2) { animation-delay: 0.08s; }
-.case-head > :nth-child(3) { animation-delay: 0.16s; }
-.case-head > :nth-child(4) { animation-delay: 0.24s; }
-.case-head > :nth-child(5) { animation-delay: 0.32s; }
-.case-head h1 { margin-block: 0.9rem 1.1rem; font-size: clamp(2.6rem, 6.4vw, 4.4rem); }
-.case-head .lead { max-width: 44rem; margin-bottom: 1.5rem; }
-
-/* Each project page has its own accent colour (--pa). */
 .case { --pa: var(--accent); }
-.case-head .section-index { color: var(--pa); }
-.case-head h1 { text-shadow: 0 0 60px color-mix(in srgb, var(--pa) 30%, transparent); }
-.case-head .chips li { border-color: color-mix(in srgb, var(--pa) 30%, var(--border)); }
-.case-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.8rem; margin-top: 2.25rem; }
-.case-facts div { padding: 1rem 1.2rem; border: 1px solid var(--border); border-top: 2px solid var(--pa); border-radius: 14px; background: var(--surface); }
-.case-facts dt { margin-bottom: 0.3rem; color: var(--muted); font-family: var(--font-mono), monospace; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; }
-.case-facts dd { font-family: var(--font-display), sans-serif; font-size: 1.2rem; font-weight: 600; line-height: 1.25; }
-.case-lead { color: var(--text); font-size: 1.2rem; line-height: 1.7; }
-.case-content .points li::before { background: var(--pa); box-shadow: 0 0 10px color-mix(in srgb, var(--pa) 60%, transparent); }
+.case-head { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); align-items: center; gap: clamp(1.5rem, 4vw, 3.5rem); padding-block: 2.25rem 3.5rem; border-bottom: 1px solid var(--border); }
+.case-title > * { animation: rise 0.8s var(--ease) both; }
+.case-title > :nth-child(2) { animation-delay: 0.08s; }
+.case-title > :nth-child(3) { animation-delay: 0.16s; }
+.case-title > :nth-child(4) { animation-delay: 0.24s; }
+.case-title > :nth-child(5) { animation-delay: 0.32s; }
+.case-title .section-index { color: var(--pa); }
+.case-title h1 { margin-block: 0.9rem 1.1rem; font-size: clamp(2.6rem, 5.6vw, 4.4rem); text-shadow: 0 0 60px color-mix(in srgb, var(--pa) 30%, transparent); }
+.case-title .lead { max-width: 40rem; margin-bottom: 1.5rem; }
+.case-title .chips li { border-color: color-mix(in srgb, var(--pa) 30%, var(--border)); }
+.case-facts { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; }
+.case-facts div { padding: 0.8rem 1.2rem; border: 1px solid var(--border); border-left: 2px solid var(--pa); border-radius: 12px; background: var(--surface); }
+.case-facts dt { margin-bottom: 0.2rem; color: var(--muted); font-family: var(--font-mono), monospace; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.case-facts dd { font-family: var(--font-display), sans-serif; font-size: 1.05rem; font-weight: 600; line-height: 1.25; }
 
+/* The drawing beside the title. Each project has its own (see art.js). */
+.case-art { position: relative; padding: clamp(0.8rem, 2vw, 1.4rem); border: 1px solid color-mix(in srgb, var(--pa) 26%, var(--border)); border-radius: 26px; background: radial-gradient(120% 90% at 80% 0%, color-mix(in srgb, var(--pa) 16%, transparent), transparent 60%), rgba(14, 18, 26, 0.7); overflow: hidden; animation: rise 0.9s var(--ease) 0.2s both; }
+.art { position: relative; display: block; width: 100%; height: auto; }
+.art .ln { fill: none; stroke: rgba(215, 230, 255, 0.3); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.art .sf { fill: rgba(22, 28, 38, 0.92); stroke: rgba(215, 230, 255, 0.22); stroke-width: 1.5; }
+.art .dm { fill: rgba(215, 230, 255, 0.2); }
+.art .af { fill: var(--pa); }
+.art .ac { fill: none; stroke: var(--pa); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.art .as { fill: color-mix(in srgb, var(--pa) 16%, #121821); stroke: var(--pa); stroke-width: 1.5; }
+.art .ink { fill: rgba(10, 13, 18, 0.55); }
+.art .ink-line { fill: none; stroke: #0a0d12; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.art .halo { fill: color-mix(in srgb, var(--pa) 22%, transparent); }
+.art .ring { fill: none; stroke: rgba(215, 230, 255, 0.14); stroke-width: 11; }
+.art .ring.is-on { stroke: var(--pa); stroke-linecap: round; }
+.art .knob { fill: #0d1219; stroke: var(--pa); stroke-width: 2; }
+.art .tag { fill: rgba(10, 13, 18, 0.7); stroke: rgba(215, 230, 255, 0.2); }
+.art .tag.is-on { stroke: var(--pa); }
+.art text { fill: var(--soft); font-family: var(--font-mono), monospace; font-size: 10.5px; letter-spacing: 0.03em; }
+.art text.sm { fill: var(--muted); font-size: 9px; }
+.art text.hi { fill: var(--pa); font-weight: 600; }
+.art .flow { stroke-dasharray: 4 6; animation: art-flow 1.4s linear infinite; }
+.art .pulse { transform-box: fill-box; transform-origin: center; animation: art-pulse 2.6s ease-in-out infinite; }
+@keyframes art-flow { to { stroke-dashoffset: -20; } }
+@keyframes art-pulse { 50% { transform: scale(1.35); opacity: 0.55; } }
+/* The before/after room in the AutoEnhance drawing. */
+.room .wall { fill: #0b0f15; }
+.room .pane { fill: rgba(215, 230, 255, 0.05); }
+.room .sun, .room .hill { fill: rgba(215, 230, 255, 0.07); }
+.room .bar { fill: none; stroke: rgba(215, 230, 255, 0.16); stroke-width: 1.5; }
+.room .seat { fill: rgba(215, 230, 255, 0.07); }
+.room.is-lit .wall { fill: color-mix(in srgb, var(--pa) 15%, #1a2029); }
+.room.is-lit .pane { fill: color-mix(in srgb, var(--pa) 30%, #7fb4e8); }
+.room.is-lit .sun { fill: #fff3c4; }
+.room.is-lit .hill { fill: color-mix(in srgb, var(--pa) 55%, #2f6b4f); }
+.room.is-lit .bar { stroke: rgba(255, 255, 255, 0.7); }
+.room.is-lit .seat { fill: color-mix(in srgb, var(--pa) 55%, #44505f); }
 
-.case-row { display: grid; grid-template-columns: 15rem 1fr; gap: 1.5rem 3rem; padding-block: 2.5rem; border-bottom: 1px solid var(--border); }
-.case-row h2 { display: flex; align-items: baseline; gap: 0.8rem; font-size: 1.3rem; }
-.case-row h2 span { color: var(--pa); font-family: var(--font-mono), monospace; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.06em; }
-.case-content { max-width: 44rem; font-size: 1.05rem; }
-.case-content p { color: var(--soft); line-height: 1.75; }
-.case-content .points { gap: 0.85rem; }
-.case-content .points li { color: var(--soft); }
+.case-block { padding-block: clamp(2.5rem, 5vw, 3.75rem); border-bottom: 1px solid var(--border); }
+.case-block h2 { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 1.6rem; font-size: 1.45rem; }
+.case-block h2 span { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border: 1px solid color-mix(in srgb, var(--pa) 45%, transparent); border-radius: 50%; color: var(--pa); font-family: var(--font-mono), monospace; font-size: 0.72rem; font-weight: 500; }
+.case-block h2::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--border-strong), transparent); }
+.case-lead { max-width: 54rem; padding-left: 1.4rem; border-left: 2px solid var(--pa); color: var(--text); font-size: clamp(1.15rem, 2vw, 1.45rem); line-height: 1.65; }
 
-.case-footer { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; margin-top: 3rem; }
-.case-next { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 1rem; }
-.case-next .label { grid-column: 1 / -1; margin-bottom: 0.5rem; }
-.case-next strong { font-family: var(--font-display), sans-serif; font-size: 1.3rem; letter-spacing: -0.02em; }
-.case-next svg { transition: transform 0.25s var(--ease); }
-.case-next:hover svg { transform: translateX(4px); }
+/* What I worked on: numbered cards. */
+.built { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; list-style: none; }
+.built li { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start; padding: 1.2rem 1.3rem; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); transition: border-color 0.3s, transform 0.3s var(--ease), opacity 0.7s var(--ease) var(--delay, 0s), translate 0.8s var(--ease) var(--delay, 0s); }
+.built li:hover { border-color: color-mix(in srgb, var(--pa) 55%, transparent); transform: translateY(-3px); }
+.built li span { color: var(--pa); font-family: var(--font-serif), Georgia, serif; font-size: 1.7rem; line-height: 1; }
+.built li p { color: var(--soft); line-height: 1.6; }
+
+/* How it works: a row of pillars joined by a line. */
+.pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1.2rem; }
+.pillars li { position: relative; padding-top: 1.6rem; }
+.pillars li::before { content: ''; position: absolute; top: 0.3rem; left: 0; right: -1.2rem; height: 1px; background: color-mix(in srgb, var(--pa) 40%, transparent); }
+.pillars li:last-child::before { right: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--pa) 40%, transparent), transparent); }
+.pillars li::after { content: ''; position: absolute; top: 0; left: 0; width: 0.65rem; height: 0.65rem; border-radius: 50%; background: var(--pa); box-shadow: 0 0 12px var(--pa); }
+.pillars p { color: var(--soft); line-height: 1.6; }
+
+/* The next project, in that project's own colour. */
+.case-up { --na: var(--accent); position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.2rem 1.5rem; margin-top: clamp(2.5rem, 5vw, 3.5rem); padding: clamp(1.6rem, 4vw, 2.6rem); border: 1px solid color-mix(in srgb, var(--na) 35%, var(--border)); border-radius: 26px; background: radial-gradient(90% 140% at 100% 50%, color-mix(in srgb, var(--na) 20%, transparent), transparent 65%), var(--surface); overflow: hidden; }
+.case-up .label { grid-column: 1; margin-bottom: 0.3rem; color: var(--na); }
+.case-up strong { grid-column: 1; font-family: var(--font-serif), Georgia, serif; font-size: clamp(2rem, 5.4vw, 3.8rem); font-weight: 400; line-height: 1.05; }
+.case-up em { grid-column: 1; color: var(--muted); font-style: normal; }
+.case-up i { grid-column: 2; grid-row: 1 / span 3; display: grid; place-items: center; width: clamp(3.2rem, 7vw, 4.6rem); height: clamp(3.2rem, 7vw, 4.6rem); border-radius: 50%; background: var(--na); color: #0a0d12; transition: transform 0.35s var(--ease); }
+.case-up i svg { width: 40%; height: 40%; }
+.case-up:hover i { transform: translateX(6px) rotate(-12deg); }
+.case-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.8rem 2rem; margin-top: 1.4rem; color: var(--muted); font-size: 0.95rem; }
+.case-footer a { display: inline-flex; align-items: center; gap: 0.55rem; transition: color 0.2s; }
+.case-footer a:hover { color: var(--text); }
 
 /* ---------- Education ---------- */
 .years { margin-top: 0.6rem; color: var(--text); font-family: var(--font-mono), monospace; font-size: 0.85rem; }
@@ -991,7 +1040,8 @@ span.project-link { margin-top: 0.25rem; }
   .hero-content { position: static; display: grid; gap: 2.2rem; padding: 0.5rem var(--pad) 3rem; }
   .side, .side-left, .side-right { position: static; width: auto; text-align: left; transform: none; opacity: 1; animation: none; }
   .hero-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .case-row { grid-template-columns: 1fr; padding-block: 2rem; }
+  .case-head { grid-template-columns: 1fr; }
+  .case-art { max-width: 34rem; }
 }
 
 /* Phones: the dock moves to the bottom of the screen. */
@@ -1020,7 +1070,8 @@ span.project-link { margin-top: 0.25rem; }
   .edu-card { grid-template-columns: 1fr; gap: 0.6rem; min-height: 0; top: calc(5.5rem + var(--n, 0) * 1.2rem); }
   .edu-no { font-size: 3rem; }
   [data-pin-ready] .drum-ring { height: 20rem; }
-  .project-grid, .other-grid, .case-footer { grid-template-columns: 1fr; }
+  .project-grid, .other-grid, .built { grid-template-columns: 1fr; }
+  .pillars li::before { right: 0; }
   .card { padding: 1.3rem; }
   .exp-head { flex-direction: column; align-items: flex-start; gap: 0.6rem; }
   .exp-skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }

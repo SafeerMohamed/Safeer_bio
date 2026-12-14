@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { profile } from '@/content'
 import Effects from '../../effects'
+import ProjectArt from './art'
 import { ArrowIcon, ArrowLeftIcon, Backdrop, MailIcon, SiteFooter, SiteNav, pad } from '../../ui'
 
 export function generateStaticParams() {
@@ -64,18 +65,33 @@ async function CaseStudy({ params }) {
 
   // Sections with nothing to say are left out, so nothing on the page is filler.
   const sections = [
-    { label: 'Overview', body: project.overview && <p className="case-lead">{project.overview}</p> },
+    project.overview && { label: 'Overview', body: <p className="case-lead">{project.overview}</p> },
     project.built.length > 0 && {
       label: 'What I worked on',
-      body: <ul className="points">{project.built.map((item) => <li key={item}>{item}</li>)}</ul>,
+      body: (
+        <ol className="built">
+          {project.built.map((item, number) => (
+            <li key={item} data-reveal style={{ '--i': number % 2 }}>
+              <span>{pad(number + 1)}</span>
+              <p>{item}</p>
+            </li>
+          ))}
+        </ol>
+      ),
     },
     project.how.length > 0 && {
       label: 'How it works',
-      body: <ul className="points">{project.how.map((item) => <li key={item}>{item}</li>)}</ul>,
+      body: (
+        <ul className="pillars">
+          {project.how.map((item, number) => (
+            <li key={item} data-reveal style={{ '--i': number }}><p>{item}</p></li>
+          ))}
+        </ul>
+      ),
     },
     project.challenge && { label: 'The hard part', body: <p className="case-lead">{project.challenge}</p> },
     project.result && { label: 'Result', body: <p className="case-lead">{project.result}</p> },
-  ].filter(({ body }) => body)
+  ].filter(Boolean)
 
   return (
     <>
@@ -84,47 +100,46 @@ async function CaseStudy({ params }) {
         <Link className="back-link" href="/#projects"><ArrowLeftIcon /> All projects</Link>
 
         <header className="case-head">
-          <span className="section-index">Case study {pad(index + 1)} of {pad(profile.projects.length)}</span>
-          <h1>{project.title}</h1>
-          <p className="lead">{project.summary}</p>
-          <ul className="chips">
-            {project.stack.map((tag) => <li key={tag}>{tag}</li>)}
-          </ul>
-          <dl className="case-facts">
-            {facts.map(({ label, value }) => (
-              <div key={label}>
-                <dt>{label}</dt>
-                <dd>{value}</dd>
-              </div>
-            ))}
-          </dl>
+          <div className="case-title">
+            <span className="section-index">Case study {pad(index + 1)} of {pad(profile.projects.length)}</span>
+            <h1>{project.title}</h1>
+            <p className="lead">{project.summary}</p>
+            <ul className="chips">
+              {project.stack.map((tag) => <li key={tag}>{tag}</li>)}
+            </ul>
+            <dl className="case-facts">
+              {facts.map(({ label, value }) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <figure className="case-art">
+            <ProjectArt slug={slug} />
+          </figure>
         </header>
 
         <div className="case-body">
           {sections.map(({ label, body }, number) => (
-            <section className="case-row" key={label} data-reveal>
-              <h2><span>{pad(number + 1)}</span>{label}</h2>
-              <div className="case-content">{body}</div>
+            <section className="case-block" key={label}>
+              <h2 data-reveal><span>{pad(number + 1)}</span>{label}</h2>
+              {body}
             </section>
           ))}
         </div>
 
+        <Link className="case-up" href={`/projects/${next.slug}`} style={{ '--na': tones[next.slug] ?? '#c6f55f' }} data-reveal>
+          <span className="label">Next project</span>
+          <strong>{next.title}</strong>
+          <em>{next.type}</em>
+          <i aria-hidden="true"><ArrowIcon /></i>
+        </Link>
+
         <div className="case-footer" data-reveal>
-          <Link className="card case-next" href={`/projects/${prev.slug}`}>
-            <span className="label">Previous project</span>
-            <strong>{prev.title}</strong>
-            <ArrowLeftIcon />
-          </Link>
-          <Link className="card case-next" href={`/projects/${next.slug}`}>
-            <span className="label">Next project</span>
-            <strong>{next.title}</strong>
-            <ArrowIcon />
-          </Link>
-          <a className="card case-next" href={`mailto:${profile.email}`}>
-            <span className="label">Want to know more?</span>
-            <strong>Email me</strong>
-            <MailIcon />
-          </a>
+          <Link href={`/projects/${prev.slug}`}><ArrowLeftIcon /> Previous: {prev.title}</Link>
+          <a href={`mailto:${profile.email}`}><MailIcon /> Want to know more? Email me</a>
         </div>
       </main>
     </>
