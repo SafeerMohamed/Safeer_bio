@@ -1,10 +1,11 @@
-import { Inter, JetBrains_Mono, Space_Grotesk } from 'next/font/google'
+import { Inter, Instrument_Serif, JetBrains_Mono, Space_Grotesk } from 'next/font/google'
 import { profile } from '@/content'
 import './globals.css'
 
 const body = Inter({ subsets: ['latin'], variable: '--font-body' })
 const display = Space_Grotesk({ subsets: ['latin'], variable: '--font-display' })
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono' })
+const serif = Instrument_Serif({ subsets: ['latin'], weight: '400', style: ['normal', 'italic'], variable: '--font-serif' })
 
 const title = `${profile.name} · Portfolio`
 
@@ -34,7 +35,7 @@ export default function RootLayout({ children }) {
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${body.variable} ${display.variable} ${mono.variable}`}
+      className={`${body.variable} ${display.variable} ${mono.variable} ${serif.variable}`}
     >
       <body>{children}</body>
     </html>

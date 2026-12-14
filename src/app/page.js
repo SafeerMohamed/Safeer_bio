@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import { profile } from '@/content'
 import Effects from './effects'
-import HeroScene from './hero-scene'
 import Typed from './typed'
 import {
   ArrowIcon,
@@ -61,7 +60,6 @@ export default function Home() {
 
       <main id="top">
         <section className="hero container">
-          <HeroScene />
           <div className="hero-copy">
             <p className="pill">
               <span className="pill-dot" />

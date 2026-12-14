@@ -8,7 +8,7 @@ export const profile = {
   // Shown in the code window at the top of the page.
   coreStack: ['Next.js', 'Node.js', 'PostgreSQL', 'Python'],
   about:
-    'With two years of hands-on experience, I work with Next.js, Node.js, PostgreSQL and Python, integrating AI models into real applications and deploying them with Docker on VPS environments. I have also worked on Go services and on Android, iOS and React Native apps. I care about clean architecture, backend engineering and AI-driven products.',
+    'With two years of hands-on experience, I build and deploy scalable web applications and AI-powered systems with Next.js, Node.js, PostgreSQL and Python. I have practical experience in machine learning and backend API development, integrate AI models including OpenAI APIs into real applications, and deploy production systems with Docker on VPS environments. I have also worked on Go services and on Android, iOS and React Native apps. I care about clean architecture, backend engineering and AI-driven products.',
   // Counted from GitHub on 8 Dec 2026. Commits include merge commits (about 1,380 without).
   stats: [
     { value: '2 yrs', label: 'Of experience' },
@@ -31,7 +31,7 @@ export const profile = {
     { group: 'Languages', items: ['JavaScript', 'TypeScript', 'Python', 'Go', 'Kotlin', 'Swift'] },
     { group: 'Web and mobile', items: ['Next.js', 'React', 'HTML', 'CSS', 'Tailwind CSS', 'Bootstrap', 'React Native', 'Expo', 'SwiftUI'] },
     { group: 'Backend and data', items: ['Node.js', 'Express.js', 'REST APIs', 'FastAPI', 'PostgreSQL', 'MySQL', 'MongoDB', 'Convex', 'Firebase', 'Temporal'] },
-    { group: 'AI and ML', items: ['OpenAI API', 'PyTorch', 'OpenCV', 'Image processing'] },
+    { group: 'AI and ML', items: ['Machine learning', 'OpenAI API', 'PyTorch', 'OpenCV', 'Image processing'] },
     { group: 'DevOps and tools', items: ['Docker', 'Git', 'Linux', 'CI/CD', 'VPS deployment', 'Postman', 'Playwright'] },
   ],
   // Featured projects. Each one gets its own page at /projects/<slug>.
@@ -167,6 +167,7 @@ export const profile = {
         'Next.js front end using Zustand and TanStack Query.',
         'Python backend organised in a clean-architecture layout.',
         'OpenCV and PyTorch models, packaged with Docker.',
+        'Built to plug into web and automation platforms through real-time backend APIs.',
       ],
       challenge: '',
       result: '',
@@ -194,15 +195,32 @@ export const profile = {
       result: '',
       stack: ['Next.js', 'Node.js', 'PostgreSQL'],
     },
+    {
+      slug: 'asset-management',
+      group: 'more',
+      title: 'Asset Management',
+      type: 'Web application',
+      period: '',
+      commits: '',
+      summary:
+        'Warehouse asset tracking from acquisition to disposal, with real-time status, location and assignment details and an inventory dashboard.',
+      overview:
+        'A system for a warehouse to follow every asset through its whole life: when it is acquired, where it is, who has it, what condition it is in, and when it is disposed of.',
+      built: [
+        'Asset registration for everything that comes into the warehouse.',
+        'Real-time status tracking with location, condition and assignment details.',
+        'An inventory dashboard for reporting.',
+      ],
+      how: [
+        'PostgreSQL schema designed for efficient queries.',
+        'Next.js front end with a Node.js backend.',
+      ],
+      challenge: '',
+      result: '',
+      stack: ['Next.js', 'Node.js', 'PostgreSQL'],
+    },
   ],
   otherWork: [
-    {
-      title: 'Asset Management',
-      description:
-        'Warehouse asset tracking from acquisition to disposal, with status, location and assignment details and an inventory dashboard.',
-      tags: ['Next.js', 'Node.js', 'PostgreSQL'],
-      link: '',
-    },
     {
       title: 'Tamil astrology and marriage bio-data',
       description:
