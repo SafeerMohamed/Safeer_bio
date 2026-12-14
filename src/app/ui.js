@@ -147,7 +147,6 @@ export function SiteFooter() {
           <a className="foot-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
         </div>
       </div>
-      <p className="foot-mark" aria-hidden="true">Safeer</p>
     </footer>
   )
 }

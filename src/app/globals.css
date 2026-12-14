@@ -834,7 +834,6 @@ span.project-link { margin-top: 0.25rem; }
 .foot-brand b { display: grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid var(--border-strong); border-radius: 50%; color: var(--accent); font-family: var(--font-mono), monospace; font-size: 0.7rem; }
 .foot-top { margin-left: auto; padding: 0.55rem 1.1rem; border: 1px solid var(--border-strong); border-radius: 999px; color: var(--text); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
 .foot-top:hover { border-color: var(--accent); }
-.foot-mark { margin-top: 0.5rem; padding-bottom: 0.12em; text-align: center; font-family: var(--font-display), sans-serif; font-size: clamp(4.5rem, 17vw, 15rem); font-weight: 800; line-height: 1; letter-spacing: -0.05em; text-transform: uppercase; color: transparent; background: linear-gradient(180deg, rgba(198, 245, 95, 0.55), rgba(45, 212, 191, 0.12)); -webkit-background-clip: text; background-clip: text; -webkit-text-stroke: 1.5px rgba(198, 245, 95, 0.4); user-select: none; }
 
 /* ---------- Scroll reveal (see scroll-reveal.js) ---------- */
 [data-reveal-ready] [data-reveal] {
