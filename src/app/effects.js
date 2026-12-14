@@ -18,6 +18,10 @@ export default function Effects() {
     // Scroll progress and scroll-linked animation values.
     const heroEl = document.querySelector('.hero')
     const scrollItems = [...document.querySelectorAll('[data-scroll]')]
+    const story = document.querySelector('[data-story]')
+    const panels = story ? [...story.querySelectorAll('.panel')] : []
+    const clamp01 = (value) => Math.min(Math.max(value, 0), 1)
+    if (story && !reduced) root.dataset.storyReady = 'true'
     let frame = 0
     const updateProgress = () => {
       frame = 0
@@ -28,6 +32,21 @@ export default function Effects() {
       if (heroEl) {
         const hp = Math.min(Math.max(window.scrollY / (heroEl.offsetHeight * 0.85), 0), 1)
         heroEl.style.setProperty('--hp', hp.toFixed(3))
+      }
+      // The pinned About story: --sp is the progress through it, and each panel fades in and out in turn.
+      if (story && panels.length) {
+        const total = story.offsetHeight - window.innerHeight
+        const sp = total > 0 ? clamp01(-story.getBoundingClientRect().top / total) : 0
+        const pos = sp * panels.length
+        story.style.setProperty('--sp', sp.toFixed(3))
+        story.dataset.step = String(Math.min(panels.length - 1, Math.floor(pos)))
+        panels.forEach((panel, k) => {
+          let offset = pos - (k + 0.5)
+          if (k === 0 && offset < 0) offset = 0
+          if (k === panels.length - 1 && offset > 0) offset = 0
+          panel.style.setProperty('--a', clamp01((0.5 - Math.abs(offset)) / 0.16).toFixed(3))
+          panel.style.setProperty('--ty', (-offset * 150).toFixed(1))
+        })
       }
       // --p: progress of an element through the viewport (0 entering, 1 leaving).
       for (const item of scrollItems) {
@@ -43,6 +62,7 @@ export default function Effects() {
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onScroll)
     cleanups.push(() => {
+      delete root.dataset.storyReady
       cancelAnimationFrame(frame)
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)

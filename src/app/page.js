@@ -142,12 +142,67 @@ export default function Home() {
           </p>
         </section>
 
-        <Section id="about" index="01" title="About">
+        <section id="about" className="story" data-story>
+          <div className="story-track">
+            <div className="story-stage">
+              <div className="story-bg" aria-hidden="true">About me &bull; About me &bull; About me</div>
+              <div className="container story-inner">
+                <div className="story-card">
+                  <Image
+                    src="/safeer-cutout.png"
+                    alt=""
+                    width={750}
+                    height={1620}
+                    sizes="(max-width: 900px) 60vw, 26rem"
+                  />
+                  <span className="story-tag">{profile.name}<small>{roles[0]}</small></span>
+                </div>
+
+                <div className="story-copy">
+                  <div className="story-steps" aria-hidden="true">
+                    <span>Identity</span>
+                    <span>Craft</span>
+                    <span>Process</span>
+                  </div>
+
+                  <div className="story-panels">
+                    <article className="panel">
+                      <p className="label">( 01 &middot; Identity )</p>
+                      <h2>Who <em>I am</em></h2>
+                      <p className="panel-text">{profile.about}</p>
+                    </article>
+
+                    <article className="panel">
+                      <p className="label">( 02 &middot; Craft )</p>
+                      <h2>What <em>I do</em></h2>
+                      <p className="panel-text">
+                        I build {profile.typed.slice(0, -1).join(', ')} and {profile.typed[profile.typed.length - 1]}.
+                      </p>
+                      <ul className="chips">
+                        {profile.coreStack.map((item) => <li key={item}>{item}</li>)}
+                      </ul>
+                    </article>
+
+                    <article className="panel">
+                      <p className="label">( 03 &middot; Process )</p>
+                      <h2>How <em>I work</em></h2>
+                      <ul className="how">
+                        {profile.how.map(({ verb, text }) => (
+                          <li key={verb}><strong>{verb}</strong><span>{text}</span></li>
+                        ))}
+                      </ul>
+                    </article>
+                  </div>
+
+                  <div className="story-bar" aria-hidden="true" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <Section id="skills" index="02" title="Skills">
           <div className="bento">
-            <article className="card bento-about" data-reveal data-scroll style={{ '--depth': 0.45, '--dx': '-56px' }}>
-              <span className="label">Who I am</span>
-              <p>{profile.about}</p>
-            </article>
             {profile.skills.map(({ group, items }, index) => (
               <article
                 className={`card skill-card area-${skillAreas[index]}`}
@@ -165,7 +220,7 @@ export default function Home() {
           </div>
         </Section>
 
-        <Section id="experience" index="02" title="Experience">
+        <Section id="experience" index="03" title="Experience">
           <div className="timeline" data-scroll>
             {profile.experience.map(({ title, points }) => (
               <article className="timeline-item" key={title} data-reveal style={{ '--dx': '-56px' }}>
@@ -180,7 +235,7 @@ export default function Home() {
           </div>
         </Section>
 
-        <Section id="projects" index="03" title="Projects">
+        <Section id="projects" index="04" title="Projects">
           {projectGroups.map(({ id, label }) => (
             <div key={id}>
               <h3 className="sub-head" data-reveal>{label}</h3>
@@ -221,7 +276,7 @@ export default function Home() {
           </div>
         </Section>
 
-        <Section id="education" index="04" title="Education">
+        <Section id="education" index="05" title="Education">
           <div className="edu-grid">
             <article className="card" data-reveal data-scroll style={{ '--i': 0, '--depth': 0.8, '--dx': '-56px' }}>
               <span className="label">Degree</span>
@@ -246,7 +301,7 @@ export default function Home() {
 
         <section id="contact" className="container">
           <div className="cta" data-reveal>
-            <span className="section-index">05 · Contact</span>
+            <span className="section-index">06 · Contact</span>
             <h2>
               Let&apos;s build something <span className="gradient-text">together</span>.
             </h2>

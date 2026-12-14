@@ -7,6 +7,12 @@ export const profile = {
   typed: ['web applications', 'backend services', 'AI-powered systems', 'Android and iOS apps'],
   // Shown in the code window at the top of the page.
   coreStack: ['Next.js', 'Node.js', 'PostgreSQL', 'Python'],
+  // How I work: three steps, taken from the resume.
+  how: [
+    { verb: 'Build', text: 'Full-stack apps with Next.js, Node.js and PostgreSQL.' },
+    { verb: 'Integrate', text: 'OpenAI APIs and image models with Python, OpenCV and PyTorch.' },
+    { verb: 'Ship', text: 'Docker on VPS with CI/CD, and APIs tested and documented in Postman.' },
+  ],
   about:
     'With two years of hands-on experience, I build and deploy scalable web applications and AI-powered systems with Next.js, Node.js, PostgreSQL and Python. I have practical experience in machine learning and backend API development, integrate AI models including OpenAI APIs into real applications, and deploy production systems with Docker on VPS environments. I have also worked on Go services and on Android, iOS and React Native apps. I also have working knowledge of Bitcoin. I care about clean architecture, backend engineering and AI-driven products.',
   // Counted from GitHub on 8 Dec 2026. Commits include merge commits (about 1,380 without).
