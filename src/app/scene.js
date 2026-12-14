@@ -60,9 +60,9 @@ export default function Scene({ works }) {
       <circle cx="223" cy="97" r="2.5" fill="rgba(255,255,255,0.28)" />
       <circle cx="232" cy="97" r="2.5" fill="rgba(255,255,255,0.28)" />
       <rect x="204" y="104" width="192" height="1" fill="rgba(255,255,255,0.08)" />
-      <text className="sc-label" x="214" y="123">NOW SHIPPING</text>
       {works.map((work, k) => (
         <g className={`sc-t sc-t-${k}`} key={work.title}>
+          <text className="sc-label" x="214" y="123">{work.label}</text>
           <text className="sc-title" x="214" y="147">{work.title}</text>
           <text className="sc-type" x="214" y="162">{work.type}</text>
         </g>

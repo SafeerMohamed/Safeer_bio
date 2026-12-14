@@ -20,6 +20,21 @@ const roles = profile.role.split(' | ')
 const [firstName, ...restName] = profile.name.split(' ')
 const lastName = restName.join(' ')
 const featured = profile.projects[0]
+const [expStat] = profile.stats
+const expYears = expStat.value.split(' ')[0]
+// The pinned About scene starts with an "about me" card, then one card per project.
+const stageItems = [
+  { key: 'about', title: profile.name, type: roles[0], label: "HELLO, I'M" },
+  ...profile.projects.map((project) => ({ key: project.slug, title: project.title, type: project.type, label: 'NOW SHIPPING', project })),
+]
+// Skills used at work, with the projects they were used in (taken from the project data).
+const expSkills = ['Next.js', 'Node.js', 'PostgreSQL', 'Python', 'Go', 'Kotlin', 'Swift', 'Docker', 'OpenAI API'].map((skill) => {
+  const used = profile.projects.filter((project) => project.stack.includes(skill)).map((project) => project.title)
+  const note = used.length
+    ? `${used.slice(0, 2).join(', ')}${used.length > 2 ? ` +${used.length - 2} more` : ''}`
+    : 'Integrated into real applications'
+  return { skill, note }
+})
 const allSkills = profile.skills.flatMap(({ items }) => items)
 const projectGroups = [
   { id: 'work', label: 'Work projects' },
@@ -48,6 +63,7 @@ export default function Home() {
 
       <main id="top">
         <section className="hero">
+          <div className="hero-track">
           <div className="stage">
             <div className="banner">
               <div className="banner-glow" aria-hidden="true" />
@@ -94,6 +110,7 @@ export default function Home() {
                   {roles[0]}
                   <span>&amp; {roles[1]}</span>
                 </p>
+                <p className="exp-pill"><span className="chip-dot" /> {expYears} years of experience</p>
                 <p className="lead">I build <Typed words={profile.typed} /></p>
                 <div className="actions">
                   <a className="button" href="#projects">See my work <ArrowIcon /></a>
@@ -102,25 +119,28 @@ export default function Home() {
               </aside>
 
               <aside className="side side-right">
-                <p className="label">( In numbers )</p>
-                <dl className="stats">
+                <ul className="hero-cards">
                   {profile.stats.map(({ value, label }) => (
-                    <div key={label}>
-                      <dt>{label}</dt>
-                      <dd data-count>{value}</dd>
-                    </div>
+                    <li className="hero-card" key={label}>
+                      <strong>{value}</strong>
+                      <span>{label}</span>
+                    </li>
                   ))}
-                </dl>
-                <Link className="banner-card" href={`/projects/${featured.slug}`}>
-                  <span className="chip-dot" />
-                  <span>
-                    <small>Most active project</small>
-                    <strong>{featured.title}</strong>
-                    <em>{featured.commits} commits</em>
-                  </span>
-                </Link>
+                  <li className="hero-card">
+                    <Link href={`/projects/${featured.slug}`}>
+                      <span><i className="chip-dot" /> Most active project</span>
+                      <strong>{featured.title}</strong>
+                      <em>{featured.commits} commits</em>
+                    </Link>
+                  </li>
+                  <li className="hero-card">
+                    <span>Core stack</span>
+                    <em>{profile.coreStack.join(' · ')}</em>
+                  </li>
+                </ul>
               </aside>
             </div>
+          </div>
           </div>
         </section>
 
@@ -162,23 +182,31 @@ export default function Home() {
 
               <div className="story-wide story-head">
                 <div>
-                  <p className="label">( 02 &middot; Work )</p>
+                  <p className="label">( About &amp; work )</p>
                   <h3>What I have <em>shipped</em></h3>
                 </div>
-                <span className="story-count" style={{ '--total': profile.projects.length }} aria-hidden="true" />
+                <span className="story-count" style={{ '--total': stageItems.length }} aria-hidden="true" />
               </div>
 
-              <div className="story-wide story-inner" style={{ '--rows': Math.ceil(profile.projects.length / 2) }}>
+              <div className="story-wide story-inner" style={{ '--rows': Math.ceil(stageItems.length / 2) }}>
                 <div className="scene">
-                  <Scene works={profile.projects.map(({ title, type }) => ({ title, type }))} />
+                  <Scene works={stageItems.map(({ title, type, label }) => ({ title, type, label }))} />
                 </div>
                 <div className="story-deck">
-                  {profile.projects.map((project, k) => (
-                    <Link key={project.slug} href={`/projects/${project.slug}`} className="work" data-k={k}>
-                      <span className="work-type">{pad(k + 1)} &middot; {project.type}</span>
-                      <strong>{project.title}</strong>
-                      <span className="work-sum">{project.summary}</span>
-                    </Link>
+                  {stageItems.map((item, k) => (
+                    item.project ? (
+                      <Link key={item.key} href={`/projects/${item.key}`} className="work" data-k={k}>
+                        <span className="work-type">{pad(k)} &middot; {item.type}</span>
+                        <strong>{item.title}</strong>
+                        <span className="work-sum">{item.project.summary}</span>
+                      </Link>
+                    ) : (
+                      <div key={item.key} className="work work-about" data-k={k}>
+                        <span className="work-type">Hello &middot; {item.type}</span>
+                        <strong>{item.title}</strong>
+                        <span className="work-sum">{expYears} years building web, mobile and AI products. Scroll to see what I have shipped.</span>
+                      </div>
+                    )
                   ))}
                 </div>
               </div>
@@ -225,11 +253,26 @@ export default function Home() {
         <Section id="experience" index="03" title="Experience">
           <div className="timeline" data-scroll>
             {profile.experience.map(({ title, points }) => (
-              <article className="timeline-item" key={title} data-reveal style={{ '--dx': '-56px' }}>
+              <article className="timeline-item" key={title} data-reveal>
                 <div className="card">
-                  <h3>{title}</h3>
+                  <div className="exp-head">
+                    <span className="exp-years">{expYears}<small>years</small></span>
+                    <div>
+                      <h3>{title}</h3>
+                      <p>Hands-on experience building, deploying and adding AI to real products.</p>
+                    </div>
+                  </div>
                   <ul className="points">
-                    {points.map((point) => <li key={point} data-scroll>{point}</li>)}
+                    {points.map((point) => <li key={point}>{point}</li>)}
+                  </ul>
+                  <p className="label exp-label">( Skills I use at work )</p>
+                  <ul className="exp-skills">
+                    {expSkills.map(({ skill, note }) => (
+                      <li key={skill}>
+                        <strong>{skill}</strong>
+                        <span>{note}</span>
+                      </li>
+                    ))}
                   </ul>
                 </div>
               </article>
@@ -274,7 +317,7 @@ export default function Home() {
           <h3 className="sub-head" data-reveal>Other work</h3>
           <div className="other-grid">
             {profile.otherWork.map((item, index) => (
-              <article className="card other" key={item.title} data-reveal data-scroll style={{ '--i': index % 2, '--depth': index % 2 ? 0.7 : 1.1, '--dx': index % 2 ? '64px' : '-64px' }}>
+              <article className="card other" key={item.title} data-reveal style={{ '--i': index % 2 }}>
                 <h4>{item.title}</h4>
                 <p>{item.description}</p>
                 <ul className="chips">

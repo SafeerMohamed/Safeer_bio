@@ -7,7 +7,7 @@ import { useEffect } from 'react'
 //  - active link in the nav         (data-active)
 //  - cursor spotlight and card glow (--sx/--sy, --mx/--my) and hero tilt (--px/--py)
 //  - fade-in of elements marked with `data-reveal`
-//  - hero scroll parallax (--hp), per-element scroll progress (--p on [data-scroll]) and count-up numbers
+//  - hero scroll parallax (--hp), per-element scroll progress (--p on [data-scroll])
 export default function Effects() {
   useEffect(() => {
     const root = document.documentElement
@@ -17,6 +17,10 @@ export default function Effects() {
 
     // Scroll progress and scroll-linked animation values.
     const heroEl = document.querySelector('.hero')
+    const heroTrack = document.querySelector('.hero-track')
+    const heroStage = heroTrack ? heroTrack.querySelector('.stage') : null
+    const heroCards = [...document.querySelectorAll('.hero-card')]
+    const wide = window.matchMedia('(min-width: 901px)')
     const scrollItems = [...document.querySelectorAll('[data-scroll]')]
     const story = document.querySelector('[data-story]')
     const track = story ? story.querySelector('.story-track') : null
@@ -116,10 +120,20 @@ export default function Effects() {
       const max = root.scrollHeight - window.innerHeight
       root.style.setProperty('--progress', max > 0 ? Math.min(window.scrollY / max, 1) : 0)
       if (reduced) return
-      // --hp: how far the hero has been scrolled away (0 to 1).
+      // --hp: how far you are through the hero (0 to 1). On wide screens the hero stays pinned for a
+      // short while and its cards appear one by one; on small screens it simply scrolls away.
       if (heroEl) {
-        const hp = Math.min(Math.max(window.scrollY / (heroEl.offsetHeight * 0.85), 0), 1)
+        let hp
+        if (heroTrack && heroStage && wide.matches) {
+          const stuckAt = parseFloat(getComputedStyle(heroStage).top) || 0
+          hp = clamp01((stuckAt - heroTrack.getBoundingClientRect().top) / Math.max(1, heroTrack.offsetHeight - heroStage.offsetHeight))
+        } else {
+          hp = clamp01(window.scrollY / (heroEl.offsetHeight * 0.85))
+        }
         heroEl.style.setProperty('--hp', hp.toFixed(3))
+        heroCards.forEach((card, i) => {
+          if (i > 0) card.style.setProperty('--a', clamp01((hp - (i - 1) * 0.18) / 0.2).toFixed(3))
+        })
       }
       // The pinned About scene: only the target is stored here, glide() eases towards it.
       if (story && track && works.length) {
@@ -284,32 +298,6 @@ export default function Effects() {
       cleanups.push(() => {
         revealObserver.disconnect()
         delete root.dataset.revealReady
-      })
-    }
-
-    // Count the hero numbers up from zero.
-    if (!reduced) {
-      const frames = []
-      for (const el of document.querySelectorAll('[data-count]')) {
-        // Remember the real value, so a second run of this effect (React dev mode) still counts to it.
-        el.dataset.final ??= el.textContent.trim()
-        const match = /^(\d[\d,]*)(.*)$/.exec(el.dataset.final)
-        if (!match) continue
-        const target = Number(match[1].replace(/,/g, ''))
-        const rest = match[2]
-        const begin = performance.now() + 600
-        const slot = frames.push(0) - 1
-        const tick = (now) => {
-          const t = Math.min(Math.max((now - begin) / 1500, 0), 1)
-          el.textContent = `${Math.round(target * (1 - (1 - t) ** 3)).toLocaleString('en-US')}${rest}`
-          if (t < 1) frames[slot] = requestAnimationFrame(tick)
-        }
-        el.textContent = `0${rest}`
-        frames[slot] = requestAnimationFrame(tick)
-      }
-      cleanups.push(() => {
-        frames.forEach(cancelAnimationFrame)
-        for (const el of document.querySelectorAll('[data-count]')) if (el.dataset.final) el.textContent = el.dataset.final
       })
     }
 
