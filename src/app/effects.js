@@ -19,9 +19,48 @@ export default function Effects() {
     const heroEl = document.querySelector('.hero')
     const scrollItems = [...document.querySelectorAll('[data-scroll]')]
     const story = document.querySelector('[data-story]')
-    const panels = story ? [...story.querySelectorAll('.panel')] : []
+    const track = story ? story.querySelector('.story-track') : null
+    const works = story ? [...story.querySelectorAll('.work')].sort((a, b) => a.dataset.k - b.dataset.k) : []
     const clamp01 = (value) => Math.min(Math.max(value, 0), 1)
-    if (story && !reduced) root.dataset.storyReady = 'true'
+    if (story && track && works.length && !reduced) root.dataset.storyReady = 'true'
+    // Story progress is eased, so the cards and robots glide even when the wheel jumps.
+    let storyTarget = 0
+    let storyNow = null
+    let gliding = false
+    let glideFrame = 0
+    // --sp is the progress through the pinned scene. Work cards appear one after another (--a, stays on);
+    // on small screens they show one at a time instead (--c, --cy).
+    const applyStory = (sp) => {
+      const count = works.length
+      const f = sp * count
+      const step = Math.min(count - 1, Math.floor(f))
+      story.style.setProperty('--sp', sp.toFixed(4))
+      story.style.setProperty('--shown', String(Math.min(count, Math.max(0, Math.floor(f - 0.175) + 1))))
+      story.dataset.side = step % 2 === 0 ? 'left' : 'right'
+      if (story.dataset.step !== String(step)) {
+        story.dataset.step = String(step)
+        story.classList.remove('ping')
+        void story.offsetWidth
+        story.classList.add('ping')
+      }
+      works.forEach((work, k) => {
+        let offset = f - (k + 0.5)
+        if (k === 0 && offset < 0) offset = 0
+        if (k === count - 1 && offset > 0) offset = 0
+        work.style.setProperty('--a', clamp01((f - k) / 0.35).toFixed(3))
+        work.style.setProperty('--c', clamp01((0.5 - Math.abs(offset)) / 0.16).toFixed(3))
+        work.style.setProperty('--cy', (-offset * 120).toFixed(1))
+        if (k === step) work.dataset.live = ''
+        else delete work.dataset.live
+      })
+    }
+    const glide = () => {
+      storyNow += (storyTarget - storyNow) * 0.13
+      if (Math.abs(storyTarget - storyNow) < 0.0004) storyNow = storyTarget
+      applyStory(storyNow)
+      if (storyNow !== storyTarget) glideFrame = requestAnimationFrame(glide)
+      else gliding = false
+    }
     let frame = 0
     const updateProgress = () => {
       frame = 0
@@ -33,20 +72,15 @@ export default function Effects() {
         const hp = Math.min(Math.max(window.scrollY / (heroEl.offsetHeight * 0.85), 0), 1)
         heroEl.style.setProperty('--hp', hp.toFixed(3))
       }
-      // The pinned About story: --sp is the progress through it, and each panel fades in and out in turn.
-      if (story && panels.length) {
-        const total = story.offsetHeight - window.innerHeight
-        const sp = total > 0 ? clamp01(-story.getBoundingClientRect().top / total) : 0
-        const pos = sp * panels.length
-        story.style.setProperty('--sp', sp.toFixed(3))
-        story.dataset.step = String(Math.min(panels.length - 1, Math.floor(pos)))
-        panels.forEach((panel, k) => {
-          let offset = pos - (k + 0.5)
-          if (k === 0 && offset < 0) offset = 0
-          if (k === panels.length - 1 && offset > 0) offset = 0
-          panel.style.setProperty('--a', clamp01((0.5 - Math.abs(offset)) / 0.16).toFixed(3))
-          panel.style.setProperty('--ty', (-offset * 150).toFixed(1))
-        })
+      // The pinned About scene: only the target is stored here, glide() eases towards it.
+      if (story && track && works.length) {
+        const span = track.offsetHeight - window.innerHeight
+        storyTarget = span > 0 ? clamp01(-track.getBoundingClientRect().top / span) : 0
+        if (storyNow === null) storyNow = storyTarget
+        if (!gliding) {
+          gliding = true
+          glideFrame = requestAnimationFrame(glide)
+        }
       }
       // --p: progress of an element through the viewport (0 entering, 1 leaving).
       for (const item of scrollItems) {
@@ -64,12 +98,26 @@ export default function Effects() {
     cleanups.push(() => {
       delete root.dataset.storyReady
       cancelAnimationFrame(frame)
+      cancelAnimationFrame(glideFrame)
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
     })
 
     // Highlight the nav link of the section being read.
-    const links = [...document.querySelectorAll('.nav nav a[href^="/#"]')]
+    const links = [...document.querySelectorAll('.nav a[href^="/#"]')]
+    const dock = document.querySelector('.dock')
+    // Slide the dock's highlight under the active link.
+    const placePill = () => {
+      if (!dock) return
+      const active = dock.querySelector('a[data-active]')
+      if (active) {
+        dock.style.setProperty('--ix', `${active.offsetLeft}px`)
+        dock.style.setProperty('--iw', `${active.offsetWidth}px`)
+        dock.dataset.has = ''
+      } else {
+        delete dock.dataset.has
+      }
+    }
     const sections = [...document.querySelectorAll('main section[id]')].filter((section) =>
       links.some((link) => link.getAttribute('href') === `/#${section.id}`),
     )
@@ -82,14 +130,19 @@ export default function Effects() {
               if (link.getAttribute('href') === `/#${entry.target.id}`) link.dataset.active = ''
               else delete link.dataset.active
             }
+            placePill()
           }
         },
         { rootMargin: '-40% 0px -55% 0px' },
       )
       sections.forEach((section) => sectionObserver.observe(section))
+      window.addEventListener('resize', placePill)
+      document.fonts?.ready.then(placePill)
       cleanups.push(() => {
         sectionObserver.disconnect()
+        window.removeEventListener('resize', placePill)
         links.forEach((link) => delete link.dataset.active)
+        if (dock) delete dock.dataset.has
       })
     }
 

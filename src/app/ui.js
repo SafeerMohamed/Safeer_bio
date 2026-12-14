@@ -53,19 +53,41 @@ export function Backdrop() {
   )
 }
 
+const navLinks = [
+  ['about', 'About'],
+  ['skills', 'Skills'],
+  ['experience', 'Experience'],
+  ['projects', 'Projects'],
+  ['education', 'Education'],
+]
+
+// Three floating pieces: the brand chip (its ring fills as you scroll), a numbered dock whose
+// highlight slides to the section you are reading, and a contact button.
 export function SiteNav() {
   return (
     <header className="nav">
       <Link href="/#top" className="brand">
-        <span className="monogram">{initials}</span>
-        <span className="brand-name">{profile.name}</span>
+        <span className="monogram"><span>{initials}</span></span>
+        <span className="brand-text">
+          <strong>{profile.name}</strong>
+          <small>{profile.role.split(' | ')[0]}</small>
+        </span>
       </Link>
-      <nav>
-        <Link href="/#about">About</Link>
-        <Link href="/#experience">Experience</Link>
-        <Link href="/#projects">Projects</Link>
-        <Link href="/#contact" className="nav-cta">Contact</Link>
+
+      <nav className="dock" aria-label="Sections">
+        <span className="dock-pill" aria-hidden="true" />
+        {navLinks.map(([id, label], index) => (
+          <Link key={id} href={`/#${id}`}>
+            <i>{pad(index + 1)}</i>
+            <span>{label}</span>
+          </Link>
+        ))}
       </nav>
+
+      <Link href="/#contact" className="nav-cta">
+        <span>Let&apos;s talk</span>
+        <ArrowUpRightIcon />
+      </Link>
     </header>
   )
 }

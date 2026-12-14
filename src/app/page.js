@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { profile } from '@/content'
 import Effects from './effects'
 import Typed from './typed'
+import Scene from './scene'
 import {
   ArrowIcon,
   ArrowUpRightIcon,
@@ -142,61 +143,48 @@ export default function Home() {
           </p>
         </section>
 
-        <section id="about" className="story" data-story>
+        <section id="about" className="story" data-story data-step="0">
+          <div className="container about-intro">
+            <div data-reveal>
+              <p className="label">( 01 &middot; About )</p>
+              <h2 className="intro-title">Who <em>I am</em></h2>
+              <p className="panel-text">{profile.about}</p>
+            </div>
+            <ul className="how" data-reveal style={{ '--i': 1 }}>
+              {profile.how.map(({ verb, text }) => (
+                <li key={verb}><strong>{verb}</strong><span>{text}</span></li>
+              ))}
+            </ul>
+          </div>
+
           <div className="story-track">
             <div className="story-stage">
-              <div className="story-bg" aria-hidden="true">About me &bull; About me &bull; About me</div>
-              <div className="container story-inner">
-                <div className="story-card">
-                  <Image
-                    src="/safeer-cutout.png"
-                    alt=""
-                    width={750}
-                    height={1620}
-                    sizes="(max-width: 900px) 60vw, 26rem"
-                  />
-                  <span className="story-tag">{profile.name}<small>{roles[0]}</small></span>
+              <div className="story-bg" aria-hidden="true">Built &bull; Shipped &bull; Running</div>
+
+              <div className="story-wide story-head">
+                <div>
+                  <p className="label">( 02 &middot; Work )</p>
+                  <h3>What I have <em>shipped</em></h3>
                 </div>
+                <span className="story-count" style={{ '--total': profile.projects.length }} aria-hidden="true" />
+              </div>
 
-                <div className="story-copy">
-                  <div className="story-steps" aria-hidden="true">
-                    <span>Identity</span>
-                    <span>Craft</span>
-                    <span>Process</span>
-                  </div>
-
-                  <div className="story-panels">
-                    <article className="panel">
-                      <p className="label">( 01 &middot; Identity )</p>
-                      <h2>Who <em>I am</em></h2>
-                      <p className="panel-text">{profile.about}</p>
-                    </article>
-
-                    <article className="panel">
-                      <p className="label">( 02 &middot; Craft )</p>
-                      <h2>What <em>I do</em></h2>
-                      <p className="panel-text">
-                        I build {profile.typed.slice(0, -1).join(', ')} and {profile.typed[profile.typed.length - 1]}.
-                      </p>
-                      <ul className="chips">
-                        {profile.coreStack.map((item) => <li key={item}>{item}</li>)}
-                      </ul>
-                    </article>
-
-                    <article className="panel">
-                      <p className="label">( 03 &middot; Process )</p>
-                      <h2>How <em>I work</em></h2>
-                      <ul className="how">
-                        {profile.how.map(({ verb, text }) => (
-                          <li key={verb}><strong>{verb}</strong><span>{text}</span></li>
-                        ))}
-                      </ul>
-                    </article>
-                  </div>
-
-                  <div className="story-bar" aria-hidden="true" />
+              <div className="story-wide story-inner" style={{ '--rows': Math.ceil(profile.projects.length / 2) }}>
+                <div className="scene">
+                  <Scene works={profile.projects.map(({ title, type }) => ({ title, type }))} />
+                </div>
+                <div className="story-deck">
+                  {profile.projects.map((project, k) => (
+                    <Link key={project.slug} href={`/projects/${project.slug}`} className="work" data-k={k}>
+                      <span className="work-type">{pad(k + 1)} &middot; {project.type}</span>
+                      <strong>{project.title}</strong>
+                      <span className="work-sum">{project.summary}</span>
+                    </Link>
+                  ))}
                 </div>
               </div>
+
+              <div className="story-wide"><div className="story-bar" aria-hidden="true" /></div>
             </div>
           </div>
         </section>
