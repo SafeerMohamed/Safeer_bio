@@ -16,6 +16,9 @@ import {
 } from './ui'
 
 const roles = profile.role.split(' | ')
+const [firstName, ...restName] = profile.name.split(' ')
+const lastName = restName.join(' ')
+const featured = profile.projects[0]
 const allSkills = profile.skills.flatMap(({ items }) => items)
 const skillAreas = ['lang', 'web', 'backend', 'ai', 'chain', 'tools']
 const projectGroups = [
@@ -44,39 +47,24 @@ export default function Home() {
       <SiteNav />
 
       <main id="top">
-        <section className="hero container">
-          <div className="hero-copy">
-            <p className="pill">
-              <span className="pill-dot" />
-              {roles.join(' · ')}
-            </p>
-            <h1>
-              Hi, I&apos;m <span className="gradient-text">{profile.name}</span>.
-            </h1>
-            <p className="lead">I build <Typed words={profile.typed} /></p>
-            <div className="actions">
-              <a className="button" href="#projects">See my work <ArrowIcon /></a>
-              <a className="button ghost" href="#contact">Contact me</a>
-            </div>
-            <dl className="stats">
-              {profile.stats.map(({ value, label }) => (
-                <div key={label}>
-                  <dt>{label}</dt>
-                  <dd>{value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+        <section className="hero">
+          <div className="stage">
+            <div className="banner">
+              <div className="banner-glow" aria-hidden="true" />
+              <div className="banner-ring" aria-hidden="true" />
+              <p className="banner-hello"><span className="banner-dot" />Hi, I&apos;m</p>
+              <h1 className="banner-title">
+                <span className="word word-a">{firstName}</span>
+                <span className="word word-b gradient-text">{lastName}</span>
+              </h1>
 
-          <div className="hero-art">
-            <div className="portrait">
-              <div className="portrait-frame">
+              <div className="banner-person">
                 <Image
-                  src="/safeer.jpg"
+                  src="/safeer-cutout.png"
                   alt="Portrait of Mohamed Safeer"
-                  width={700}
-                  height={875}
-                  sizes="(max-width: 900px) 80vw, 420px"
+                  width={750}
+                  height={1620}
+                  sizes="(max-width: 900px) 70vw, 36vw"
                   priority
                 />
               </div>
@@ -94,14 +82,44 @@ export default function Home() {
                 <path d="M53 66 L67 54 M56 54 H67 V65" className="badge-arrow" />
               </svg>
 
-              <div className="chip chip-code" aria-hidden="true">
-                <span><i className="tk-key">const</i> <i className="tk-var">role</i> =</span>
-                <span className="tk-str">&apos;{roles[0]}&apos;</span>
-              </div>
-              <div className="chip chip-stack" aria-hidden="true">
-                <span className="chip-dot" />
-                {profile.coreStack.slice(0, 3).join(' · ')}
-              </div>
+              <a className="scroll-cue" href="#about" aria-label="Scroll to About">
+                <span>Scroll</span>
+              </a>
+            </div>
+
+            <div className="hero-content">
+              <aside className="side side-left">
+                <p className="label">( Role )</p>
+                <p className="banner-role">
+                  {roles[0]}
+                  <span>&amp; {roles[1]}</span>
+                </p>
+                <p className="lead">I build <Typed words={profile.typed} /></p>
+                <div className="actions">
+                  <a className="button" href="#projects">See my work <ArrowIcon /></a>
+                  <a className="button ghost" href="#contact">Contact me</a>
+                </div>
+              </aside>
+
+              <aside className="side side-right">
+                <p className="label">( In numbers )</p>
+                <dl className="stats">
+                  {profile.stats.map(({ value, label }) => (
+                    <div key={label}>
+                      <dt>{label}</dt>
+                      <dd data-count>{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <Link className="banner-card" href={`/projects/${featured.slug}`}>
+                  <span className="chip-dot" />
+                  <span>
+                    <small>Most active project</small>
+                    <strong>{featured.title}</strong>
+                    <em>{featured.commits} commits</em>
+                  </span>
+                </Link>
+              </aside>
             </div>
           </div>
         </section>
@@ -113,6 +131,16 @@ export default function Home() {
             ))}
           </div>
         </div>
+
+        <section className="statement" aria-label="What I do">
+          <p className="label statement-label container">( What I do )</p>
+          <p className="statement-line" data-scroll style={{ '--dir': 1 }}>Web &amp; mobile apps,</p>
+          <p className="statement-line outline" data-scroll style={{ '--dir': -1 }}>AI-powered systems,</p>
+          <p className="statement-line grad" data-scroll style={{ '--dir': 1 }}>built to ship.</p>
+          <p className="statement-note container">
+            From idea to production: Next.js and Node.js on the web, Kotlin and Swift on mobile, and OpenAI and PyTorch behind the AI.
+          </p>
+        </section>
 
         <Section id="about" index="01" title="About">
           <div className="bento">

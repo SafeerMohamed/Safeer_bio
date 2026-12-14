@@ -7,6 +7,7 @@ import { useEffect } from 'react'
 //  - active link in the nav         (data-active)
 //  - cursor spotlight and card glow (--sx/--sy, --mx/--my) and hero tilt (--px/--py)
 //  - fade-in of elements marked with `data-reveal`
+//  - hero scroll parallax (--hp), per-element scroll progress (--p on [data-scroll]) and count-up numbers
 export default function Effects() {
   useEffect(() => {
     const root = document.documentElement
@@ -14,12 +15,26 @@ export default function Effects() {
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches
     const cleanups = []
 
-    // Scroll progress.
+    // Scroll progress and scroll-linked animation values.
+    const heroEl = document.querySelector('.hero')
+    const scrollItems = [...document.querySelectorAll('[data-scroll]')]
     let frame = 0
     const updateProgress = () => {
       frame = 0
       const max = root.scrollHeight - window.innerHeight
       root.style.setProperty('--progress', max > 0 ? Math.min(window.scrollY / max, 1) : 0)
+      if (reduced) return
+      // --hp: how far the hero has been scrolled away (0 to 1).
+      if (heroEl) {
+        const hp = Math.min(Math.max(window.scrollY / (heroEl.offsetHeight * 0.85), 0), 1)
+        heroEl.style.setProperty('--hp', hp.toFixed(3))
+      }
+      // --p: progress of an element through the viewport (0 entering, 1 leaving).
+      for (const item of scrollItems) {
+        const box = item.getBoundingClientRect()
+        const p = (window.innerHeight - box.top) / (window.innerHeight + box.height)
+        item.style.setProperty('--p', Math.min(Math.max(p, 0), 1).toFixed(3))
+      }
     }
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(updateProgress)
@@ -60,7 +75,7 @@ export default function Effects() {
 
     // Cursor effects, only for mouse users who have not asked for less motion.
     if (finePointer && !reduced) {
-      const hero = document.querySelector('.hero-art')
+      const banner = document.querySelector('.banner')
       let tilted = null
       const onMove = (event) => {
         root.style.setProperty('--sx', `${event.clientX}px`)
@@ -80,9 +95,9 @@ export default function Effects() {
         }
         tilted = card
 
-        if (hero) {
-          hero.style.setProperty('--px', ((event.clientX / window.innerWidth) * 2 - 1).toFixed(3))
-          hero.style.setProperty('--py', ((event.clientY / window.innerHeight) * 2 - 1).toFixed(3))
+        if (banner) {
+          banner.style.setProperty('--px', ((event.clientX / window.innerWidth) * 2 - 1).toFixed(3))
+          banner.style.setProperty('--py', ((event.clientY / window.innerHeight) * 2 - 1).toFixed(3))
         }
       }
       window.addEventListener('pointermove', onMove, { passive: true })
@@ -110,6 +125,32 @@ export default function Effects() {
       cleanups.push(() => {
         revealObserver.disconnect()
         delete root.dataset.revealReady
+      })
+    }
+
+    // Count the hero numbers up from zero.
+    if (!reduced) {
+      const frames = []
+      for (const el of document.querySelectorAll('[data-count]')) {
+        // Remember the real value, so a second run of this effect (React dev mode) still counts to it.
+        el.dataset.final ??= el.textContent.trim()
+        const match = /^(\d[\d,]*)(.*)$/.exec(el.dataset.final)
+        if (!match) continue
+        const target = Number(match[1].replace(/,/g, ''))
+        const rest = match[2]
+        const begin = performance.now() + 600
+        const slot = frames.push(0) - 1
+        const tick = (now) => {
+          const t = Math.min(Math.max((now - begin) / 1500, 0), 1)
+          el.textContent = `${Math.round(target * (1 - (1 - t) ** 3)).toLocaleString('en-US')}${rest}`
+          if (t < 1) frames[slot] = requestAnimationFrame(tick)
+        }
+        el.textContent = `0${rest}`
+        frames[slot] = requestAnimationFrame(tick)
+      }
+      cleanups.push(() => {
+        frames.forEach(cancelAnimationFrame)
+        for (const el of document.querySelectorAll('[data-count]')) if (el.dataset.final) el.textContent = el.dataset.final
       })
     }
 
