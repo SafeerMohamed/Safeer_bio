@@ -286,8 +286,8 @@ h1 { line-height: 1.02; }
   pointer-events: none;
 }
 .word { display: block; }
-.word-a { transform: translateX(calc(var(--hp) * -4vw)); animation: from-left 1.2s var(--ease) 0.15s both; }
-.word-b { transform: translateX(calc(var(--hp) * 4vw)); animation: from-right 1.2s var(--ease) 0.25s both; }
+.word-a { transform: translateX(calc(var(--hp) * -20vw)); animation: from-left 1.2s var(--ease) 0.15s both; }
+.word-b { transform: translateX(calc(var(--hp) * 20vw)); animation: from-right 1.2s var(--ease) 0.25s both; }
 
 .banner-person {
   position: absolute;
@@ -350,8 +350,8 @@ h1 { line-height: 1.02; }
 /* Left and right content around the photo */
 .hero-content { position: absolute; z-index: 4; inset: 0; pointer-events: none; }
 .side { position: absolute; top: 40%; pointer-events: auto; }
-.side-left { left: var(--pad); width: min(24rem, 29vw); animation: from-left 1s var(--ease) 0.6s both; }
-.side-right { right: var(--pad); top: 36%; width: min(17rem, 24vw); animation: from-right 1s var(--ease) 0.7s both; }
+.side-left { left: var(--pad); width: min(24rem, 29vw); transform: translateX(calc(var(--hp) * -7vw)); opacity: calc(1 - var(--hp) * 1.7); animation: from-left 1s var(--ease) 0.6s both; }
+.side-right { right: var(--pad); top: 36%; width: min(17rem, 24vw); transform: translateX(calc(var(--hp) * 7vw)); opacity: calc(1 - var(--hp) * 1.7); animation: from-right 1s var(--ease) 0.7s both; }
 
 .label { margin-bottom: 0.9rem; color: var(--accent); font-family: var(--font-mono), monospace; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
 .banner-role { font-family: var(--font-display), sans-serif; font-size: clamp(1.35rem, 2.3vw, 2.1rem); font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; }
@@ -360,10 +360,9 @@ h1 { line-height: 1.02; }
 .typed { color: var(--text); font-weight: 500; }
 .caret { display: inline-block; width: 2px; height: 1.05em; margin-left: 3px; vertical-align: -0.15em; background: var(--accent); animation: blink 1s steps(1) infinite; }
 
-/* Cards on the right of the photo. On wide screens they appear one by one as you scroll through the hero. */
+/* Cards on the right of the photo. */
 .hero-cards { display: grid; gap: 0.7rem; }
 .hero-card {
-  --a: 1;
   display: grid;
   gap: 0.1rem;
   padding: 0.7rem 1rem;
@@ -381,13 +380,6 @@ h1 { line-height: 1.02; }
 .hero-card em { color: var(--accent); font-family: var(--font-mono), monospace; font-size: 0.78rem; font-style: normal; }
 .chip-dot { flex: none; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(198, 245, 95, 0.2); }
 .exp-pill { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 0.9rem; padding: 0.3rem 0.8rem; border: 1px solid var(--border-strong); border-radius: 999px; color: var(--soft); font-size: 0.85rem; }
-
-@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
-  .hero-track::after { content: ''; display: block; height: 90vh; }
-  .stage { position: sticky; top: 4.5rem; }
-  .hero-card:not(:first-child) { --a: 0; }
-  .hero-card { opacity: var(--a); translate: calc((1 - var(--a)) * 50px) 0; }
-}
 
 /* ---------- Statement (scroll-driven words) ---------- */
 .statement { padding-block: clamp(4rem, 9vw, 8rem) clamp(1.5rem, 4vw, 3rem); overflow-x: clip; }

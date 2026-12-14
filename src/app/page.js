@@ -63,7 +63,6 @@ export default function Home() {
 
       <main id="top">
         <section className="hero">
-          <div className="hero-track">
           <div className="stage">
             <div className="banner">
               <div className="banner-glow" aria-hidden="true" />
@@ -140,7 +139,6 @@ export default function Home() {
                 </ul>
               </aside>
             </div>
-          </div>
           </div>
         </section>
 

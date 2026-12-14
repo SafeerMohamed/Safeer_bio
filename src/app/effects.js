@@ -17,10 +17,6 @@ export default function Effects() {
 
     // Scroll progress and scroll-linked animation values.
     const heroEl = document.querySelector('.hero')
-    const heroTrack = document.querySelector('.hero-track')
-    const heroStage = heroTrack ? heroTrack.querySelector('.stage') : null
-    const heroCards = [...document.querySelectorAll('.hero-card')]
-    const wide = window.matchMedia('(min-width: 901px)')
     const scrollItems = [...document.querySelectorAll('[data-scroll]')]
     const story = document.querySelector('[data-story]')
     const track = story ? story.querySelector('.story-track') : null
@@ -120,20 +116,10 @@ export default function Effects() {
       const max = root.scrollHeight - window.innerHeight
       root.style.setProperty('--progress', max > 0 ? Math.min(window.scrollY / max, 1) : 0)
       if (reduced) return
-      // --hp: how far you are through the hero (0 to 1). On wide screens the hero stays pinned for a
-      // short while and its cards appear one by one; on small screens it simply scrolls away.
+      // --hp: how far the hero has been scrolled away (0 to 1).
       if (heroEl) {
-        let hp
-        if (heroTrack && heroStage && wide.matches) {
-          const stuckAt = parseFloat(getComputedStyle(heroStage).top) || 0
-          hp = clamp01((stuckAt - heroTrack.getBoundingClientRect().top) / Math.max(1, heroTrack.offsetHeight - heroStage.offsetHeight))
-        } else {
-          hp = clamp01(window.scrollY / (heroEl.offsetHeight * 0.85))
-        }
+        const hp = clamp01(window.scrollY / (heroEl.offsetHeight * 0.85))
         heroEl.style.setProperty('--hp', hp.toFixed(3))
-        heroCards.forEach((card, i) => {
-          if (i > 0) card.style.setProperty('--a', clamp01((hp - (i - 1) * 0.18) / 0.2).toFixed(3))
-        })
       }
       // The pinned About scene: only the target is stored here, glide() eases towards it.
       if (story && track && works.length) {
